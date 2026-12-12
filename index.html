@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="it" data-l="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Federico Fagiani – Volleyball Coach</title>
+<meta name="claude:search" content="Sito personale di un allenatore di pallavolo: profilo, carriera stagione per stagione, trofei con foto, allenatori e giocatori con cui ha lavorato, strumenti di analisi dati, blog e contatti. Pagina unica a scorrimento con testi in italiano e inglese, intestazione chiara con pannello grafite tagliato a freccia, accenti rossi e un visual CV ingrandibile. È un portfolio o curriculum online da coach.">
+<meta name="description" content="Federico Fagiani – allenatore di pallavolo, assistant coach Hokkaido Yellow Stars (SV.League). Carriera, trofei, strumenti di analisi e blog Coach Life Story.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sicuro, internazionale, da professionista di panchina – sobrio
+   IDEA: il visual CV di Federico: grafite, bianco caldo, lettering condensato da tabellone
+   PICTURE: ritratto scontornato dentro un pannello grafite tagliato a freccia, linea rossa
+   COLOUR and TYPE: bianco caldo, grafite #1f2b31, rosso Italia-Giappone #d62839; Barlow Condensed + Inter
+   LAYOUT: hero chiaro e pannello scuro, bande alternate chiaro/grafite fino al footer */
+:root{color-scheme:light dark;--bg:light-dark(#f7f6f3,#101417);--soft:light-dark(#ecebe6,#182026);--ink:light-dark(#1b252b,#ecebe7);--mut:light-dark(#57616a,#a4adb4);--court:light-dark(#24333b,#1a262d);--court2:light-dark(#18242b,#121b20);--acc:#d62839;--line:light-dark(#d9d6cf,#2a343b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,4.6vw,52px);font-weight:800}h3{font-size:24px;font-weight:700}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,6vw,96px) max(5vw,16px)}.lead{color:var(--mut);max-width:62ch;margin:12px 0 0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+html:is([lang=ja],[lang=ko],[lang=zh-CN],[lang=ru],[lang=fa]) :is(h1,h2,h3,h4,.nums b,.motto,.tro b,.tl .y,.role,.bloghead .tag,.gal figcaption b,.pc h4,.more b){font-family:system-ui,"Noto Sans","Noto Sans CJK JP",sans-serif;letter-spacing:0}
+[dir=rtl] .hero .in,[dir=rtl] .nums,[dir=rtl] .tl,[dir=rtl] nav{direction:ltr}[dir=rtl] .hero .txt,[dir=rtl] .tl li>div,[dir=rtl] .nums div,[dir=rtl] nav .links{direction:rtl}[dir=rtl] .tl li>div{text-align:right}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;font-size:15.5px;font-family:inherit;color:inherit}
+.btn.fill{background:var(--acc);border-color:var(--acc);color:#fff}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn[aria-disabled=true]{opacity:.6;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--court2);color:#fff;display:flex;align-items:center;gap:16px;padding:0 max(5vw,16px);min-height:60px;flex-wrap:wrap}
+nav .logo{font:800 22px "Barlow Condensed",sans-serif;text-decoration:none;letter-spacing:.5px;margin-right:auto}
+nav .logo b{color:#ff5c6a}
+nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opacity:.85}nav .links a:hover{opacity:1;color:#ff8a94}
+.lang{display:flex}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lang select{appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27%23fff%27/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;border:1.5px solid #ffffff66;border-radius:999px;font:600 13.5px Inter,system-ui,sans-serif;padding:8px 30px 8px 14px;min-height:38px;cursor:pointer}
+.lang select option{color:#111;background:#fff}
+.lang button{background:none;border:0;color:#fff;font:600 13px Inter,sans-serif;padding:8px 12px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--court2)}
+@media(max-width:760px){nav{padding-block:8px}nav .links{order:3;width:100%}}
+</style>
+<nav aria-label="Menu">
+  <a class="logo" href="#top">FEDERICO <b>FAGIANI</b></a>
+  <div class="links">
+    <a href="#profilo"><span data-t data-en="About">Profilo</span></a>
+    <a href="#visualcv">Visual CV</a>
+    <a href="#carriera"><span data-t data-en="Career">Carriera</span></a>
+    <a href="#trofei"><span data-t data-en="Titles">Trofei</span></a>
+    <a href="#persone"><span data-t data-en="People">Persone</span></a>
+    <a href="#strumenti"><span data-t data-en="Tools">Strumenti</span></a>
+    <a href="#blog">Blog</a>
+    <a href="#contatti"><span data-t data-en="Contact">Contatti</span></a>
+  </div>
+  <label class="lang"><span class="sr">Lingua / Language</span><select id="langSel" aria-label="Lingua / Language">
+    <option value="it">Italiano</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pt">Português</option><option value="da">Dansk</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="fa">فارسی</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option>
+  </select></label>
+</nav>
+
+<style>
+.hero{position:relative;background:var(--bg);overflow:hidden;padding:0 max(5vw,16px)}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);max-width:1240px;margin:0 auto;min-height:min(78vh,640px)}
+.hero .txt{align-self:center;padding:clamp(40px,6vw,80px) 0}
+.hero .role{font:600 clamp(17px,1.8vw,20px)/1.3 "Barlow Condensed",sans-serif;letter-spacing:1.5px;color:var(--mut);margin:16px 0 0;padding-top:16px;border-top:3px solid var(--acc);max-width:30em}
+.hero h1{font-size:clamp(56px,9vw,116px);font-weight:800;color:var(--ink)}
+.hero h1 span{display:block;font-size:.62em;font-weight:700;color:var(--mut)}
+.hero p.big{font-size:clamp(18px,2vw,21px);max-width:34ch;margin:22px 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.panel{position:relative;align-self:stretch;margin-right:calc(-1*max(5vw,16px))}
+.panel::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,#2d3e47,#141e24);clip-path:polygon(22% 0,100% 0,100% 100%,22% 100%,0 50%)}
+.panel::after{content:"";position:absolute;inset:0;background:var(--acc);clip-path:polygon(22% 0,23.6% 0,1.6% 50%,23.6% 100%,22% 100%,0 50%)}
+.panel img{position:absolute;bottom:0;left:50%;transform:translateX(-44%);height:94%;width:auto;max-width:none;filter:drop-shadow(0 24px 40px #0008)}
+.nums{background:var(--court2);color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 calc(-1*max(5vw,16px))}
+.nums div{padding:22px max(2vw,12px);border-left:1px solid #ffffff1c;text-align:center}
+.nums b{display:block;font:800 clamp(36px,4.6vw,54px)/1 "Barlow Condensed",sans-serif;color:#ff4d5c}
+.nums span{font-size:14px;color:#c9d0d5}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr;min-height:0}.hero .txt{padding-bottom:28px}.panel{height:420px;margin-left:calc(-1*max(5vw,16px))}.panel::before{clip-path:polygon(0 12%,50% 0,100% 12%,100% 100%,0 100%)}.panel::after{clip-path:polygon(0 12%,50% 0,100% 12%,100% 13.4%,50% 1.4%,0 13.4%)}.panel img{height:92%;transform:translateX(-50%)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0}}
+</style>
+<header class="hero" id="top">
+  <div class="in">
+    <div class="txt">
+      <h1>Federico<br>Fagiani <span><span data-t data-en="Italian volleyball coach">Allenatore di pallavolo</span></span></h1>
+      <p class="role"><span data-t data-en="Assistant coach · Hokkaido Yellow Stars · SV.League · Sapporo">Assistant coach · Hokkaido Yellow Stars · SV.League · Sapporo</span></p>
+      <p class="big"><span data-t data-en="Tactics start with data, but you win with people.">La tattica nasce dai dati, ma si vince con le persone.</span></p>
+      <div class="cta">
+        <a class="btn fill" href="#contatti"><span data-t data-en="Get in touch">Contattami</span></a>
+        <a class="btn" href="#visualcv">Visual CV</a>
+      </div>
+    </div>
+    <div class="panel"><img src="img/ritratto.webp" width="914" height="998" alt="Federico Fagiani"></div>
+  </div>
+  <div class="nums">
+    <div><b>17</b><span data-t data-en="seasons on the bench">stagioni in panchina</span></div>
+    <div><b>4</b><span data-t data-en="countries: Italy, Spain, Denmark, Japan">paesi: Italia, Spagna, Danimarca, Giappone</span></div>
+    <div><b>6</b><span data-t data-en="titles, trophies and awards">titoli, trofei e riconoscimenti</span></div>
+    <div><b>8ª</b><span data-t data-en="season in Japan, since 2018">stagione in Giappone, dal 2018</span></div>
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about p{margin:0 0 14px;max-width:64ch}
+.facts{background:var(--soft);border-radius:18px;padding:26px;display:grid;gap:14px}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.facts div:last-child{border:0;padding:0}.facts dt{color:var(--mut);font-size:14px}.facts dd{margin:0;font-weight:500}
+.motto{font:700 28px/1.15 "Barlow Condensed",sans-serif;color:var(--acc);margin:22px 0 0}
+.motto::before{content:"“";font-size:1.4em;line-height:0;margin-right:4px}
+.flags{display:flex;flex-wrap:wrap;gap:10px}.flags span{display:inline-flex;align-items:center;gap:6px;font-size:14.5px}.flags svg{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section class="band" id="profilo"><div class="wrap about">
+  <div>
+    <h2><span data-t data-en="About me">Profilo</span></h2>
+    <div>
+      <p class="lead"><span data-t data-en="Born in Rome in 1991 and raised in Anguillara Sabazia. I started playing at 5 or 6 and volleyball never left me: playing and coaching are different jobs, but the passion is the same.">Romano, classe 1991, cresciuto ad Anguillara Sabazia. Ho iniziato a giocare a 5-6 anni e da allora la pallavolo non mi ha più lasciato: giocare e allenare sono mestieri diversi, ma la passione è la stessa.</span></p>
+      <p><span data-t data-en="I began coaching in 2010 in Rome's youth system, then joined the staff of Italy's youth national teams, coached in Spain with UCAM Murcia and in Denmark with Middelfart, where I was named Coach of the Year. Since 2018 I have worked mostly in Japan: with JTEKT Stings I won the league and two Emperor's Cups, the second as head coach. After a SuperLega season with Rana Verona, I am now assistant coach of Hokkaido Yellow Stars, whom we helped earn promotion to the SV.League.">Ho cominciato ad allenare nel 2010 nel settore giovanile romano, poi lo staff delle nazionali giovanili azzurre, la Spagna con l'UCAM Murcia e la Danimarca con il Middelfart, dove sono stato premiato Allenatore dell'anno. Dal 2018 lavoro soprattutto in Giappone: con i JTEKT Stings ho vinto il campionato e due Coppe dell'Imperatore, la seconda da capo allenatore. Dopo una stagione in SuperLega con Rana Verona, oggi sono assistant coach degli Hokkaido Yellow Stars, con cui abbiamo conquistato la promozione in SV.League.</span></p>
+      <p><span data-t data-en="I hold a degree in Sport Science (Foro Italico, Rome) and a master's in Physical Activity and Health Promotion (Tor Vergata), and I am also a strength and conditioning coach. Data analysis is central to my work: scouting with DataVolley and Volleystudio, plus custom tools built to prepare every match.">Laureato in Scienze Motorie al Foro Italico e con una laurea magistrale in Attività fisica e promozione della salute a Tor Vergata, sono anche preparatore atletico. L'analisi dei dati è una parte centrale del mio lavoro: scout con DataVolley e Volleystudio, e strumenti costruiti su misura per preparare ogni partita.</span></p>
+    </div>
+    <p class="motto"><span data-t data-en="Passion, sacrifice, humbleness and dedication.">Passione, sacrificio, umiltà e dedizione.</span></p>
+  </div>
+  <dl class="facts">
+    <div><dt><span data-t data-en="Current role">Ruolo attuale</span></dt><dd>Assistant coach · Hokkaido Yellow Stars (SV.League, JPN)</dd></div>
+    <div><dt><span data-t data-en="Born">Nato</span></dt><dd><span data-t data-en="19 August 1991, Rome">19 agosto 1991, Roma</span></dd></div>
+    <div><dt><span data-t data-en="Education">Formazione</span></dt><dd><span data-t data-en="BSc Sport Science (Foro Italico) · MSc Physical Activity and Health Promotion (Tor Vergata)">Scienze Motorie (Foro Italico) · Magistrale in Attività fisica e promozione della salute (Tor Vergata)</span></dd></div>
+    <div><dt><span data-t data-en="Countries">Paesi</span></dt><dd class="flags">
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="8" height="22" fill="#009246"/><rect x="7" width="8" height="22" fill="#fff"/><rect x="14" width="8" height="22" fill="#ce2b37"/></svg><span data-t data-en="Italy">Italia</span></span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="#aa151b"/><rect y="6" width="22" height="10" fill="#f1bf00"/></svg><span data-t data-en="Spain">Spagna</span></span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="#c8102e"/><rect x="6" width="3.5" height="22" fill="#fff"/><rect y="9.2" width="22" height="3.5" fill="#fff"/></svg><span data-t data-en="Denmark">Danimarca</span></span>
+      <span><svg viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" fill="#fff"/><circle cx="11" cy="11" r="5" fill="#bc002d"/></svg><span data-t data-en="Japan">Giappone</span></span>
+    </dd></div>
+    <div><dt><span data-t data-en="Languages">Lingue</span></dt><dd><span data-t data-en="Italian (native), English, Spanish, Japanese">Italiano (madrelingua), inglese, spagnolo, giapponese</span></dd></div>
+    <div><dt><span data-t data-en="Analysis">Analisi</span></dt><dd>DataVolley · VolleyStudio 2 · R · Web app (Claude AI)<br>VolleyAI (<span data-t data-en="Agent and distributor">Agente e distributore</span>)</dd></div>
+  </dl>
+</div></section>
+
+<style>
+#visualcv{background:var(--court);color:#fff}
+#visualcv .lead{color:#cdd5da}
+.vc{display:block;margin-top:32px;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px #0007;cursor:zoom-in;border:0;padding:0;background:none;width:100%}
+.vc img{display:block;width:100%;height:auto}
+.vcrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+#visualcv .btn{color:#fff}
+#vcdlg{max-width:96vw;width:auto;background:#111}#vcdlg .in{padding:0;max-height:92vh}#vcdlg img{display:block;width:min(2600px,96vw);height:auto}
+#vcdlg .x{position:absolute;top:10px;right:10px;float:none;z-index:2}
+#vcdlg img{cursor:zoom-in}#vcdlg.full{width:96vw}#vcdlg.full .in{overflow:auto}#vcdlg.full img{width:2552px;max-width:none;cursor:zoom-out}
+</style>
+<section class="band" id="visualcv"><div class="wrap">
+  <h2>Visual CV</h2>
+  <p class="lead"><span data-t data-en="My career at a glance: countries, languages and every stop, from Volley Anguillara to Hokkaido Yellow Stars.">La mia carriera in un colpo d'occhio: paesi, lingue e tutte le tappe, dal Volley Anguillara agli Hokkaido Yellow Stars.</span></p>
+  <button class="vc" type="button" id="vcOpen" aria-label="Ingrandisci il visual CV"><img src="img/visual-cv.jpg" width="2552" height="1326" alt="Visual CV di Federico Fagiani: paesi, lingue e percorso da allenatore" loading="lazy"></button>
+  <div class="vcrow">
+    <a class="btn fill" href="img/visual-cv.jpg" target="_blank" rel="noopener"><span data-t data-en="Open full size">Apri a piena risoluzione</span></a>
+    <a class="btn cvbtn" href="#contatti"><span data-t data-en="Full CV (PDF)">CV completo (PDF)</span></a>
+  </div>
+</div></section>
+<dialog id="vcdlg"><div class="in"><button class="x" type="button" aria-label="Chiudi">×</button><img src="img/visual-cv.jpg" alt="Visual CV di Federico Fagiani"></div></dialog>
+
+<style>
+#carriera{background:var(--soft)}
+#trofei{background:var(--bg)}
+.tl{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:7.2em;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:2.2em;padding:0 0 26px;position:relative}
+.tl li::after{content:"";position:absolute;left:calc(7.2em - 6px);top:6px;width:14px;height:14px;transform:rotate(45deg);background:var(--bg);border:3px solid var(--ink)}
+.tl li.now::after{background:var(--acc);border-color:var(--acc)}
+.tl .y{font:700 19px/1.2 "Barlow Condensed",sans-serif;color:var(--mut);text-align:right;white-space:nowrap}
+.tl h3{font-size:23px}.tl .r{color:var(--mut);font-size:15px;margin:2px 0 0}
+.tl .w{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:#fff;background:var(--acc);padding:3px 10px;border-radius:4px;margin-right:6px}
+@media(max-width:560px){.tl::before{left:6px}.tl li{grid-template-columns:1fr;gap:2px;padding-left:30px}.tl li::after{left:0}.tl .y{text-align:left}}
+</style>
+<section class="band" id="carriera"><div class="wrap">
+  <h2><span data-t data-en="Career">Carriera</span></h2>
+  <p class="lead"><span data-t data-en="From Rome's youth volleyball to Japan's top flight, by way of Italy's national youth teams, Spain, Denmark and the SuperLega.">Dal settore giovanile romano alla massima serie giapponese, passando per le nazionali azzurre, la Spagna, la Danimarca e la SuperLega.</span></p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:36px}
+.gal figure{margin:0;position:relative;border-radius:6px;overflow:hidden;background:var(--court2);min-height:260px}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(#0000,#000c);color:#fff;font-size:14px}
+.gal figcaption b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.g1{grid-column:span 3;grid-row:span 2;min-height:440px!important}.g2,.g3{grid-column:span 3}.g4,.g5{grid-column:span 3}
+.tro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:36px}
+.tro div{border:1.5px solid var(--line);border-radius:16px;padding:20px}
+.tro b{font:800 34px/1 "Barlow Condensed",sans-serif;color:var(--acc);display:block}.tro div{background:var(--soft);border:0!important}
+.tro h3{font-size:21px;margin:8px 0 4px}.tro p{margin:0;color:var(--mut);font-size:14.5px}
+@media(max-width:700px){.gal{grid-template-columns:1fr}.gal figure{grid-column:auto!important;min-height:300px}.g1{min-height:340px!important}}
+</style>
+<section class="band" id="trofei"><div class="wrap">
+  <h2><span data-t data-en="Titles and moments">Trofei e momenti</span></h2>
+  <div class="tro" id="tro"></div>
+  <div class="gal">
+    <figure class="g1"><img src="img/coppa-imperatore.jpg" alt="Federico Fagiani con la Coppa dell'Imperatore 2020" loading="lazy" style="object-position:50% 30%"><figcaption><b><span data-t data-en="Emperor's Cup 2020">Coppa dell'Imperatore 2020</span></b>JTEKT Stings</figcaption></figure>
+    <figure class="g2"><img src="img/jtekt-campioni.jpg" alt="JTEKT Stings campioni V.League 2019-20" loading="lazy"><figcaption><b><span data-t data-en="Japanese champions 2019-20">Campioni del Giappone 2019-20</span></b>V.League Division 1 · JTEKT Stings</figcaption></figure>
+    <figure class="g3"><img src="img/europeo-u17.jpg" alt="Federico Fagiani con il trofeo europeo U17" loading="lazy" style="object-position:50% 25%"><figcaption><b><span data-t data-en="U17 European champions · 2017">Campioni d'Europa U17 · 2017</span></b><span data-t data-en="Italy national team · Konya, Turkey">Nazionale italiana · Konya, Turchia</span></figcaption></figure>
+    <figure class="g4"><img src="img/yellow-stars.jpg" alt="Federico Fagiani con la maglia Hokkaido Yellow Stars" loading="lazy" style="object-position:50% 20%"><figcaption><b>Hokkaido Yellow Stars</b><span data-t data-en="Promoted to SV.League · from 2026-27">Promozione in SV.League · dal 2026-27</span></figcaption></figure>
+    <figure class="g5"><img src="img/verona.jpg" alt="Federico Fagiani in panchina con Rana Verona" loading="lazy" style="object-position:50% 20%"><figcaption><b>Rana Verona</b>SuperLega 2023-24</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+#persone{background:var(--soft)}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:52px}
+.ph{margin-top:40px}
+.ph h3{font-size:clamp(26px,3vw,34px);font-weight:800}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-top:20px}
+.pc{background:var(--bg);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.pc .av{position:relative;aspect-ratio:1/1;background:linear-gradient(150deg,#2d3e47,#141e24);display:grid;place-items:center;overflow:hidden}
+.pc .av::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--acc)}
+.pc .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc .av b{font:800 64px/1 "Barlow Condensed",sans-serif;color:#ffffffd9;letter-spacing:1px}
+.pc .cc{position:absolute;top:10px;right:10px;font:700 12px Inter,sans-serif;color:#fff;background:#0007;border:1px solid #fff5;border-radius:4px;padding:2px 6px}
+.pc .t{padding:12px 14px 14px}
+.pc h4{margin:0;font:700 21px/1.1 "Barlow Condensed",sans-serif}
+.pc p{margin:4px 0 0;font-size:13.5px;color:var(--mut);line-height:1.4}
+.more{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.more div{border-top:2px solid var(--line);padding-top:10px}
+.more b{display:block;font:700 18px "Barlow Condensed",sans-serif;margin-bottom:4px}
+.more p{margin:0;font-size:14.5px;color:var(--mut)}
+</style>
+<section class="band" id="persone"><div class="wrap">
+  <h2><span data-t data-en="The people on my journey">Le persone del mio percorso</span></h2>
+  <p class="lead"><span data-t data-en="Coaches I have shared the bench with and players I have coached, from Italy to Japan.">Allenatori con cui ho condiviso la panchina e giocatori che ho allenato, dall'Italia al Giappone.</span></p>
+  <div class="ph" id="allenatori"><h3><span data-t data-en="Coaches I have worked with">Allenatori con cui ho lavorato</span></h3></div>
+  <div class="ppl" id="coaches"></div>
+  <div class="more" id="coachMore"></div>
+  <div class="ph" id="giocatori" style="margin-top:56px"><h3><span data-t data-en="Players I have coached">Giocatori che ho allenato</span></h3></div>
+  <div class="ppl" id="players"></div>
+  <div class="more" id="playerMore"></div>
+</div></section>
+
+<style>
+#strumenti{background:var(--bg)}
+
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:36px}
+.tools article{background:var(--soft);border-top:4px solid var(--acc);border-radius:4px 4px 14px 14px;padding:22px}
+.tools svg{width:46px;height:46px;margin-bottom:12px}
+.tools h3{font-size:24px;margin-bottom:6px}.tools p{margin:0;color:var(--mut);font-size:15px}.tools svg{background:var(--court);border-radius:12px;padding:6px}
+</style>
+<section class="band" id="strumenti"><div class="wrap">
+  <h2><span data-t data-en="I build my own tools">Costruisco i miei strumenti</span></h2>
+  <p class="lead"><span data-t data-en="Starting from DataVolley and Volleystudio .dvw files, I turn the paper sheets I used to fill in by hand into web apps to prepare matches, study opponents and make decisions on the bench.">Partendo dai file .dvw di DataVolley e Volleystudio trasformo i fogli che usavo su carta in applicazioni web per preparare le partite, studiare gli avversari e decidere in panchina.</span></p>
+  <div class="tools" id="tools"></div>
+</div></section>
+
+<style>
+.bloghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.bloghead .tag{font:700 22px "Barlow Condensed",sans-serif;color:var(--acc)}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:32px}
+.post{border:1.5px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.post.feat{background:var(--court);border-color:transparent;color:#fff}.post.feat p,.post.feat time{color:#cdd5da}.post.feat .k{color:#ff6b78}
+.post time{font-size:13.5px;color:var(--mut)}.post h3{font-size:25px}.post p{margin:0;color:var(--mut);font-size:15px;flex:1}
+.post .k{font-size:13px;font-weight:600;color:var(--acc)}
+.post a,.post button{align-self:flex-start;font-weight:600;color:var(--acc);background:none;border:0;padding:8px 0;cursor:pointer;font:600 15px Inter,sans-serif;text-decoration:none}
+dialog{max-width:min(760px,94vw);width:100%;border:0;border-radius:20px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog .in{padding:clamp(22px,4vw,44px);max-height:85vh;overflow:auto}
+dialog h3{font-size:36px;margin:6px 0 16px}dialog p{max-width:64ch}
+dialog .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+<section class="band" id="blog"><div class="wrap">
+  <div class="bloghead">
+    <div>
+      <p class="tag">Coach Life Story</p>
+      <h2><span data-t data-en="The blog: my coaching life around the world">Il blog: la mia vita da coach in giro per il mondo</span></h2>
+      <p class="lead"><span data-t data-en="Analysis, numbers, travel and locker rooms. The posts I publish on Coach Life Story show up here automatically.">Analisi, numeri, viaggi e spogliatoi. Gli articoli che pubblico su Coach Life Story compaiono qui in automatico.</span></p>
+      <p style="margin:18px 0 0"><a class="btn" href="https://coachlifestory.wordpress.com/" target="_blank" rel="noopener"><span data-t data-en="Visit the blog ↗">Vai al blog ↗</span></a></p>
+    </div>
+  </div>
+  <div class="posts" id="posts"></div>
+</div></section>
+<dialog id="dlg"><div class="in"><button class="x" type="button" aria-label="Chiudi">×</button><div id="dlgBody"></div></div></dialog>
+
+<style>
+#blog{background:var(--soft)}
+#contatti{background:var(--court2);color:#fff}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ct .lead{color:#cdd5da}
+.chan{display:grid;gap:10px}
+.chan a{display:flex;align-items:center;gap:14px;text-decoration:none;padding:14px 18px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff22;min-height:56px}
+.chan a:hover{background:#ffffff1c}.chan svg{width:24px;height:24px;flex:none;fill:currentColor}
+.chan small{display:block;color:#aeb8bf;font-size:13px}.chan span{overflow-wrap:anywhere}
+.cvbox{margin-top:26px;padding:22px;border-radius:6px;background:var(--acc);color:#fff}
+.cvbox p{margin:6px 0 14px}.cvbox .btn{border-color:#fff}
+footer{background:#0c1215;color:#98a3ab;border-top:3px solid var(--acc);padding:26px max(5vw,16px);font-size:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+@media(max-width:820px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contatti"><div class="wrap ct">
+  <div>
+    <h2><span data-t data-en="Let's talk volleyball">Parliamo di pallavolo</span></h2>
+    <p class="lead"><span data-t data-en="For coaching projects, staff roles, analysis, clinics or just to exchange ideas: write to me, I am happy to answer in Italian, English, Spanish or Japanese.">Per progetti tecnici, staff, analisi, clinic o semplicemente per uno scambio di idee: scrivimi, rispondo volentieri in italiano, inglese, spagnolo o giapponese.</span></p>
+    <div class="cvbox">
+      <h3><span data-t data-en="Curriculum vitae">Curriculum vitae</span></h3>
+      <p id="cvTxt"><span data-t data-en="The full PDF CV will be available soon.">Il CV completo in PDF sarà disponibile a breve.</span></p>
+      <a class="btn cvbtn" id="cvMain" href="#contatti"><span data-t data-en="Download CV (PDF)">Scarica il CV (PDF)</span></a>
+    </div>
+  </div>
+  <div class="chan" id="chan"></div>
+</div></section>
+<footer>
+  <span>© <span id="yr"></span> Federico Fagiani · Volleyball Coach</span>
+  <span><span data-t data-en="Sapporo, Japan · Rome, Italy">Sapporo, Giappone · Roma, Italia</span></span>
+</footer>
+
+<script src="i18n.js"></script>
+<script>
+{
+/* === DATI DA MODIFICARE ===================================== */
+const CV_URL = 'cv-federico-fagiani.pdf';
+
+const CAREER = [
+ {y:"2026/27", now:1, t:"Hokkaido Yellow Stars", c:"🇯🇵", it:"Assistant coach · SV.League (massima serie giapponese)", en:"Assistant coach · SV.League (Japan's top flight)"},
+ {y:"2024–26", t:"Hokkaido Yellow Stars", it:"Assistant coach · V.League", en:"Assistant coach · V.League", w:{it:["Promozione in SV.League"],en:["Promotion to SV.League"]}},
+ {y:"2023/24", t:"Rana Verona", it:"Assistant coach · SuperLega, staff di Radostin Stoytchev", en:"Assistant coach · SuperLega, Radostin Stoytchev's staff"},
+ {y:"2021–23", t:"JTEKT Stings", it:"Capo allenatore · V.League Division 1", en:"Head coach · V.League Division 1", w:{it:["Coppa dell'Imperatore 2022"],en:["Emperor's Cup 2022"]}},
+ {y:"2018–21", t:"JTEKT Stings", it:"Assistant coach · V.League Division 1", en:"Assistant coach · V.League Division 1", w:{it:["Campioni V.League 2019-20","Coppa dell'Imperatore 2020","Argento Kurowashiki"],en:["V.League champions 2019-20","Emperor's Cup 2020","Kurowashiki silver"]}},
+ {y:"2017/18", t:"Middelfart VK", it:"Capo allenatore · Danimarca", en:"Head coach · Denmark", w:{it:["2° posto","Allenatore dell'anno"],en:["2nd place","Coach of the Year"]}},
+ {y:"2015–18", t:"Italia U17 / U19", it:"Assistant coach · Nazionali giovanili maschili", en:"Assistant coach · Italy men's youth national teams", w:{it:["Oro Europeo U17 2017"],en:["U17 European gold 2017"]}},
+ {y:"2015/16", t:"UCAM Voleibol Murcia", it:"Allenatore U16 femminile e assistente prima squadra · Spagna", en:"Women's U16 coach and first-team assistant · Spain"},
+ {y:"2014–17", t:"Club Italia Roma", it:"Assistant coach", en:"Assistant coach"},
+ {y:"2011–15", t:"Volley Anguillara", it:"Allenatore e preparatore atletico U14-U15", en:"U14-U15 coach and strength & conditioning coach"},
+ {y:"2010", t:"M Roma Volley", it:"Assistente allenatore U14 · i primi passi", en:"U14 assistant coach · first steps"}
+];
+
+const TROPHIES = [
+ {n:"2022", it:["Coppa dell'Imperatore","JTEKT Stings · da capo allenatore"], en:["Emperor's Cup","JTEKT Stings · as head coach"]},
+ {n:"2020", it:["Coppa dell'Imperatore","JTEKT Stings · assistant coach"], en:["Emperor's Cup","JTEKT Stings · assistant coach"]},
+ {n:"2019-20", it:["Campioni del Giappone","V.League Division 1 · JTEKT Stings"], en:["Japanese champions","V.League Division 1 · JTEKT Stings"]},
+ {n:"2017", it:["Campioni d'Europa U17","Nazionale italiana · Konya"], en:["U17 European champions","Italy national team · Konya"]},
+ {n:"2026-27", it:["Promozione in SV.League","Hokkaido Yellow Stars"], en:["Promotion to SV.League","Hokkaido Yellow Stars"]},
+ {n:"2017-18", it:["Allenatore dell'anno","Danimarca · Middelfart VK"], en:["Coach of the Year","Denmark · Middelfart VK"]}
+];
+
+
+/* Persone: aggiungi foto:'img/nome.jpg' quando hai le foto */
+const COACHES = [
+ {n:"Radostin Stoytchev", c:"BUL", it:"Rana Verona · SuperLega 2023-24", en:"Rana Verona · SuperLega 2023-24"},
+ {n:"Shinji Takahashi", c:"JPN", it:"JTEKT Stings · 2018-21, campioni 2019-20", en:"JTEKT Stings · 2018-21, 2019-20 champions"},
+ {n:"Yuya Hamasaki", c:"JPN", it:"Hokkaido Yellow Stars · promozione in SV.League", en:"Hokkaido Yellow Stars · promotion to SV.League"},
+ {n:"Mario Barbiero", c:"ITA", it:"Nazionale italiana U17", en:"Italy U17 national team"},
+ {n:"Dario Simoni", c:"ITA", it:"Rana Verona · secondo allenatore", en:"Rana Verona · second coach"}
+];
+const COACH_MORE = [
+ {t:"Rana Verona", it:"Roberto Di Maio (scoutman), Tsvetelin Ivanov (preparatore atletico)", en:"Roberto Di Maio (scout), Tsvetelin Ivanov (strength & conditioning)"}
+];
+const PLAYERS = [
+ {n:"Yuji Nishida", c:"JPN", it:"JTEKT Stings · MVP V.League 2019-20", en:"JTEKT Stings · 2019-20 V.League MVP"},
+ {n:"Matey Kaziyski", c:"BUL", it:"JTEKT Stings · 2019-20", en:"JTEKT Stings · 2019-20"},
+ {n:"Tine Urnaut", c:"SLO", it:"JTEKT Stings · 2022-23", en:"JTEKT Stings · 2022-23"},
+ {n:"Luiz Felipe Fonteles", c:"BRA", it:"JTEKT Stings · 2020-22", en:"JTEKT Stings · 2020-22"},
+ {n:"Rok Možič", c:"SLO", it:"Rana Verona · 2023-24", en:"Rana Verona · 2023-24"},
+ {n:"Noumory Keita", c:"MLI", it:"Rana Verona · 2023-24", en:"Rana Verona · 2023-24"},
+ {n:"Aidan Zingel", c:"AUS", it:"Rana Verona · 2023-24", en:"Rana Verona · 2023-24"},
+ {n:"Donovan Džavoronok", c:"CZE", it:"Rana Verona · 2023-24", en:"Rana Verona · 2023-24"},
+ {n:"Luca Spirito", c:"ITA", it:"Rana Verona · 2023-24", en:"Rana Verona · 2023-24"},
+ {n:"Ryuta Homma", c:"JPN", it:"JTEKT Stings · capitano", en:"JTEKT Stings · captain"},
+ {n:"Masahiro Sekita", c:"JPN", it:"JTEKT Stings · 2022-23", en:"JTEKT Stings · 2022-23"},
+ {n:"Damiano Catania", c:"ITA", it:"Italia U17 · oro europeo 2017", en:"Italy U17 · 2017 European gold"}
+];
+const PLAYER_MORE = [
+ {t:"JTEKT Stings", it:"Hiroaki Asano, Yuto Fujinaka, Akitomo Kanamaru, Yamato Fushimi, Taichi Fukuyama, Rao Shuhan, Chen Longhai, Kouhei Yanagisawa, Hiroya Kori, Go Murayama, Masatoshi Tatsumi, Mitsuki Kobayashi, Ryosuke Hakamaya, Ryo Kohrogi, Kento Miyaura, Souta Nakane, Sho Kuboyama, Junpei Michii, Jin Tsuzuki, Masahiro Yanagida, Yudai Kawahigashi, Kazuyuki Takahashi, Daigo Iwamoto, Shunichiro Sato, Valentin Bratoev"},
+ {t:"Rana Verona", it:"Lorenzo Cortesia, Francesco D'Amico"},
+ {t:"Hokkaido Yellow Stars", it:"Chang Yu-sheng, Jonas Kvalen, Rune Fasteland"},
+ {t:"Italia U17", en:"Italy U17", it:"Piervito Disabato, Alessandro Gianotti, Ludovico Scardia, Leonardo Ferrato"}
+];
+
+const ICON = {
+ sheet:'<path d="M10 6h26l8 8v28H10z" fill="#ffffff22" stroke="#fff" stroke-width="2.5"/><path d="M16 20h20M16 27h20M16 34h12" stroke="#ff4d5c" stroke-width="3" stroke-linecap="round"/>',
+ court:'<rect x="6" y="10" width="36" height="28" fill="#ffffff22" stroke="#fff" stroke-width="2.5"/><path d="M24 10v28" stroke="#fff" stroke-width="3"/><circle cx="15" cy="20" r="3.5" fill="#ff4d5c"/><circle cx="33" cy="29" r="3.5" fill="#ff4d5c"/>',
+ bars:'<path d="M8 40h32" stroke="#fff" stroke-width="2.5"/><rect x="11" y="24" width="6" height="14" fill="#fff"/><rect x="21" y="14" width="6" height="24" fill="#ff4d5c"/><rect x="31" y="20" width="6" height="18" fill="#fff"/>',
+ setter:'<circle cx="24" cy="24" r="16" fill="#ffffff22" stroke="#fff" stroke-width="2.5"/><path d="M24 24 L24 8 A16 16 0 0 1 38 30 Z" fill="#ff4d5c"/>',
+ cube:'<path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#ffffff22" stroke="#fff" stroke-width="2.5"/><path d="M8 15l16 9 16-9M24 24v18" stroke="#ff4d5c" stroke-width="2.5"/>',
+ arrows:'<path d="M8 16h26m-6-6 6 6-6 6M40 32H14m6-6-6 6 6 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="3" fill="#ff4d5c"/>'
+};
+const TOOLS = [
+ {i:"sheet", t:"Foglio gara", it:"Il game plan per rotazione che preparo prima di ogni partita, ricreato in automatico dai file .dvw degli avversari.", en:"The rotation-by-rotation game plan I prepare before every match, rebuilt automatically from the opponents' .dvw files."},
+ {i:"setter", t:"Distribuzione palleggiatore", it:"Dove e come distribuisce l'alzatore avversario, per rotazione e per chiamata.", en:"Where and how the opposing setter distributes, by rotation and by call."},
+ {i:"arrows", t:"Match-up", it:"Gli incastri rotazione per rotazione tra due squadre, su campo 2D e 3D, da formazioni e file .dvw.", en:"Rotation-by-rotation match-ups between two teams on 2D and 3D courts, from line-ups and .dvw files."},
+ {i:"bars", t:"DV Rankings", it:"Classifiche, confronti e grafici di squadre e giocatori dai file .dvw dei campionati di serie A.", en:"Rankings, comparisons and charts for teams and players from top-league .dvw files."},
+ {i:"court", t:"CallSetter viewer", it:"Le alzate e le zone di ricezione dei file CallSetter di DataVolley e Volleystudio, disegnate sul campo.", en:"Sets and reception zones from DataVolley and Volleystudio CallSetter files, drawn on the court."},
+ {i:"cube", t:"Tactical 3D", it:"Simulazione tattica 3D per mostrare ai giocatori sistemi di gioco e movimenti in campo.", en:"3D tactical simulation to show players systems of play and movement on court."}
+];
+
+/* Blog: aggiungi un oggetto in cima per pubblicare un nuovo articolo.
+   'testo' = articolo letto sul sito; 'url' = articolo esterno (archivio). */
+const POSTS = [
+ {d:"2026-12-10", k:{it:"Nuovo inizio",en:"New start"}, feat:1,
+  t:{it:"Coach Life Story riparte",en:"Coach Life Story is back"},
+  s:{it:"Sei anni dopo l'ultimo articolo, il blog torna online sul mio sito: cosa troverete qui.",en:"Six years after the last post, the blog is back on my own site: what you will find here."},
+  testo:{it:"<p>Nel 2020, durante la pausa del campionato, avevo aperto Coach Life Story per raccontare la mia vita da allenatore in giro per il mondo e condividere qualche analisi fatta con i dati della nostra stagione ai JTEKT Stings.</p><p>Da allora sono cambiate tante cose: una Coppa dell'Imperatore da capo allenatore, una stagione in SuperLega a Verona, il ritorno in Giappone con gli Hokkaido Yellow Stars e la promozione in SV.League.</p><p>Qui scriverò di analisi e strumenti, di metodo di lavoro, di cultura giapponese vista da una panchina e di tutto quello che si impara cambiando paese, lingua e spogliatoio. Gli articoli originali restano disponibili in archivio.</p>",
+         en:"<p>In 2020, during the league break, I started Coach Life Story to tell the story of my coaching life around the world and to share some analysis based on our season data at JTEKT Stings.</p><p>A lot has happened since: an Emperor's Cup as head coach, a SuperLega season in Verona, my return to Japan with Hokkaido Yellow Stars and promotion to the SV.League.</p><p>Here I will write about analysis and tools, working methods, Japanese culture seen from the bench and everything you learn by changing country, language and locker room. The original posts remain available in the archive.</p>"}},
+ {d:"2020-05-21", k:{it:"Archivio · Analisi",en:"Archive · Analysis"}, url:"https://coachlifestory.wordpress.com/2020/05/21/error-analysis-part-2/",
+  t:{it:"Error analysis… part 2",en:"Error analysis… part 2"},
+  s:{it:"Gli errori delle 10 squadre della V.League Division 1 2019-20 a confronto, con un focus sui JTEKT Stings.",en:"Errors of the 10 teams in the 2019-20 V.League Division 1 compared, with a focus on JTEKT Stings."}},
+ {d:"2020-05-15", k:{it:"Archivio · Muro",en:"Archive · Block"}, url:"https://coachlifestory.wordpress.com/2020/05/15/a-good-r-to-analyze-your-team-part-2/",
+  t:{it:"A good R to analyze your team… part 2",en:"A good R to analyze your team… part 2"},
+  s:{it:"Il rendimento a muro delle prime cinque squadre della V.League 2019-20, analizzato con Science Untangled.",en:"Blocking performance of the top five teams in the 2019-20 V.League, analysed with Science Untangled."}},
+ {d:"2020-05-14", k:{it:"Archivio · Attacco",en:"Archive · Attack"}, url:"https://coachlifestory.wordpress.com/2020/05/14/a-good-r-to-analyze-your-team/",
+  t:{it:"A good R to analyze your team…",en:"A good R to analyze your team…"},
+  s:{it:"Report e grafici di squadra dei JTEKT Stings, a partire dal report d'attacco della stagione 2019-20.",en:"JTEKT Stings team reports and charts, starting with the 2019-20 attack report."}}
+];
+
+/* Blog: legge in automatico gli ultimi articoli pubblici di Coach Life Story (WordPress).
+   BLOG qui sotto e' solo la riserva, usata se il collegamento non risponde. */
+const BLOG_SITE = "coachlifestory.wordpress.com";
+const BLOG_N = 6;
+const KCLS = {it:"Coach Life Story", en:"Coach Life Story"};
+const BLOG = [
+ {d:"2020-05-21", k:KCLS, feat:1, url:"https://coachlifestory.wordpress.com/2020/05/21/error-analysis-part-2/", t:{it:"Error analysis… part 2",en:"Error analysis… part 2"}, s:{it:"Gli errori delle 10 squadre della V.League 2019-20 a confronto, con un focus sui JTEKT Stings.",en:"Errors of the 10 teams in the 2019-20 V.League compared, with a focus on JTEKT Stings."}},
+ {d:"2020-05-15", k:KCLS, url:"https://coachlifestory.wordpress.com/2020/05/15/a-good-r-to-analyze-your-team-part-2/", t:{it:"A good R to analyze your team… part 2",en:"A good R to analyze your team… part 2"}, s:{it:"Il muro delle prime cinque squadre della V.League 2019-20, analizzato con Science Untangled.",en:"Blocking of the top five 2019-20 V.League teams, analysed with Science Untangled."}},
+ {d:"2020-05-14", k:KCLS, url:"https://coachlifestory.wordpress.com/2020/05/14/a-good-r-to-analyze-your-team/", t:{it:"A good R to analyze your team…",en:"A good R to analyze your team…"}, s:{it:"I report d'attacco dei JTEKT Stings nella stagione 2019-20.",en:"JTEKT Stings attack reports for the 2019-20 season."}},
+ {d:"2020-05-13", k:KCLS, url:"https://coachlifestory.wordpress.com/2020/05/13/once-again-anguillara/", t:{it:"Once again… Anguillara",en:"Once again… Anguillara"}, s:{it:"Foto e consigli per visitare Anguillara Sabazia, il mio paese vicino a Roma.",en:"Photos and tips for visiting Anguillara Sabazia, my home town near Rome."}},
+ {d:"2020-05-12", k:KCLS, url:"https://coachlifestory.wordpress.com/2020/05/12/team-reports-regular-season-2019-20-charts/", t:{it:"Team reports: regular season 2019-20 (charts)",en:"Team reports: regular season 2019-20 (charts)"}, s:{it:"Grafici sui fondamentali di squadra dei JTEKT Stings nella regular season 2019-20.",en:"Charts on JTEKT Stings team skills in the 2019-20 regular season."}},
+ {d:"2020-05-07", k:KCLS, url:"https://coachlifestory.wordpress.com/2020/05/07/some-freedom/", t:{it:"Some freedom…",en:"Some freedom…"}, s:{it:"La ripresa dello sport all'aperto in Italia, e un primo sguardo su Anguillara Sabazia.",en:"Outdoor sport restarting in Italy, and a first look at Anguillara Sabazia."}}
+];
+const txt = h => { try { return new DOMParser().parseFromString(String(h || ""), "text/html").body.textContent.trim(); } catch (_) { return ""; } };
+async function loadBlog() {
+  try {
+    const r = await fetch(`https://public-api.wordpress.com/rest/v1.1/sites/${BLOG_SITE}/posts/?number=${BLOG_N}&fields=title,URL,date,excerpt`);
+    if (!r.ok) return;
+    const j = await r.json();
+    const list = (j.posts || []).filter(p => /^https:\/\//.test(p.URL)).map((p, i) => {
+      const t = txt(p.title), s0 = txt(p.excerpt), s = s0.length > 170 ? s0.slice(0, 167).trim() + "…" : s0;
+      return {d: String(p.date).slice(0, 10), k: KCLS, feat: i === 0 ? 1 : 0, url: p.URL, t: {it: t, en: t}, s: {it: s, en: s}};
+    });
+    if (list.length) renderPosts(list);
+  } catch (_) { /* resta la riserva */ }
+}
+
+const SVG = {
+ vb:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm-1.6 2.2a8 8 0 0 0-5.9 5.4c1.6-1.3 3.6-2 5.7-2 .4-1.2.5-2.3.2-3.4zm2.2-.2c.2 1.3.1 2.5-.2 3.7 2.6.3 5 1.6 6.6 3.6a8 8 0 0 0-6.4-7.3zm-3.3 5.9c-2.1 0-4.1.9-5.3 2.6a8 8 0 0 0 3 6.5c.3-3.4 1.2-6.4 2.3-9.1zm2 .1c-1.3 2.7-2.2 5.7-2.4 9.6a8 8 0 0 0 3.6 1c-1-2.9-1.4-5.8-1.2-8.6.1-.7 0-1.4 0-2zm2 .2.1 2c-.2 2.7.2 5.5 1.3 8.3a8 8 0 0 0 4.8-6.3 7.6 7.6 0 0 0-6.2-4z"/>',
+ mail:'<path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7zm14 3-7 4.5L5 10v7h14z"/>',
+ wa:'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/>',
+ li:'<path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.5 7.5V18H9v-7.5zM7.8 6.2a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zM11 10.5V18h2.5v-4c0-1.1.3-2 1.6-2 1.2 0 1.3 1.1 1.3 2.1V18H19v-4.4c0-2.3-.5-3.9-3.1-3.9-1.3 0-2.1.7-2.4 1.3v-1.1z"/>',
+ ig:'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1C4.3 2.2 2.2 4.3 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.4.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.4.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.4-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1z"/>',
+ fb:'<path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/>',
+ x:'<path d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.2L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7zm-1 16.2h1.7L7.3 4.7H5.5z"/>',
+ tg:'<path d="M21.5 4.2 18.4 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 13 2 11.6c-1-.3-1-1 .2-1.5L20.2 3.2c.8-.3 1.6.2 1.3 1z"/>'
+};
+const CONTACTS = [
+ {i:"mail", l:"Email", v:"fefacoach@gmail.com", h:"mailto:fefacoach@gmail.com"},
+ {i:"wa", l:"WhatsApp / Tel.", v:"+39 338 912 5560", h:"https://wa.me/393389125560"},
+ {i:"li", l:"LinkedIn", v:"Federico Fagiani", h:"https://www.linkedin.com/in/federico-fagiani-43262b9b/"},
+ {i:"vb", l:"Volleybox", v:"Federico Fagiani", h:"https://volleybox.net/federico-fagiani-p42265"},
+ {i:"ig", l:"Instagram", v:"@federico.fagiani", h:"https://www.instagram.com/federico.fagiani/"},
+ {i:"fb", l:"Facebook", v:"fedefagianicoach", h:"https://www.facebook.com/fedefagianicoach/"},
+ {i:"x", l:"X / Twitter", v:"@federicofagiani", h:"https://twitter.com/federicofagiani"},
+ {i:"tg", l:"Telegram", v:"t.me/fedefagianicoach", h:"https://t.me/fedefagianicoach"}
+];
+/* ============================================================ */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bi = (it, en) => `<span data-t data-en="${String(en).replace(/"/g, "&quot;")}">${it}</span>`;
+/* Lingue: italiano = testo originale; le altre da i18n.js */
+var curLang = "it";
+const LANGS = ["it","en","es","fr","de","pt","da","tr","ru","fa","ja","ko","zh"];
+const LOC = {it:"it-IT",en:"en-GB",es:"es-ES",fr:"fr-FR",de:"de-DE",pt:"pt-PT",da:"da-DK",tr:"tr-TR",ru:"ru-RU",fa:"fa-IR",ja:"ja-JP",ko:"ko-KR",zh:"zh-CN"};
+const IDX = new Map((window.I18N_KEYS || []).map((k, i) => [k, i]));
+function trK(k, en) {
+  if (curLang === "it") return k;
+  const D = window.I18N || {}, i = IDX.get(k), L = D[curLang], E = D.en;
+  if (i !== undefined) return (L && L[i]) || (E && E[i]) || en || k;
+  return en || k;
+}
+function applyLang() {
+  document.querySelectorAll("[data-t]").forEach(el => {
+    if (el.dataset.k === undefined) el.dataset.k = el.textContent;
+    el.textContent = trK(el.dataset.k, el.dataset.en);
+  });
+  document.querySelectorAll("[data-date]").forEach(el => {
+    try { el.textContent = new Date(el.dataset.date + "T12:00:00").toLocaleDateString(LOC[curLang] || "en-GB", {day:"numeric", month:"long", year:"numeric"}); } catch (_) { el.textContent = el.dataset.date; }
+  });
+}
+const fmt = (d, l) => new Date(d + "T12:00:00").toLocaleDateString(l === "it" ? "it-IT" : "en-GB", {day:"numeric", month:"long", year:"numeric"});
+
+document.getElementById("tl").innerHTML = CAREER.map(c => `<li class="${c.now ? "now" : ""}"><span class="y">${c.y}</span><div><h3>${esc(c.t)}</h3><p class="r">${bi(esc(c.it), esc(c.en))}</p>${c.w ? c.w.it.map((w, i) => `<span class="w">${bi(esc(w), esc(c.w.en[i]))}</span>`).join("") : ""}</div></li>`).join("");
+
+document.getElementById("tro").innerHTML = TROPHIES.map(t => `<div><b>${t.n}</b><h3>${bi(esc(t.it[0]), esc(t.en[0]))}</h3><p>${bi(esc(t.it[1]), esc(t.en[1]))}</p></div>`).join("");
+
+
+const ini = n => n.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
+const card = p => `<article class="pc"><div class="av">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}" loading="lazy">` : `<b>${esc(ini(p.n))}</b>`}<span class="cc">${esc(p.c)}</span></div><div class="t"><h4>${esc(p.n)}</h4><p>${bi(esc(p.it), esc(p.en))}</p></div></article>`;
+const more = m => `<div><b>${bi(esc(m.t), esc(m.en || m.t))}</b><p>${esc(m.it)}</p></div>`;
+const more2 = m => `<div><b>${esc(m.t)}</b><p>${bi(esc(m.it), esc(m.en))}</p></div>`;
+document.getElementById("coaches").innerHTML = COACHES.map(card).join("");
+document.getElementById("coachMore").innerHTML = COACH_MORE.map(more2).join("");
+document.getElementById("players").innerHTML = PLAYERS.map(card).join("");
+document.getElementById("playerMore").innerHTML = PLAYER_MORE.map(more).join("");
+
+document.getElementById("tools").innerHTML = TOOLS.map(t => `<article><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[t.i]}</svg><h3>${esc(t.t)}</h3><p>${bi(esc(t.it), esc(t.en))}</p></article>`).join("");
+
+const renderPosts = list => { document.getElementById("posts").innerHTML = list.map((p, i) => `<article class="post ${p.feat ? "feat" : ""}">
+  <span class="k">${bi(esc(p.k.it), esc(p.k.en))}</span>
+  <time datetime="${p.d}"><span data-date="${p.d}"></span></time>
+  <h3>${bi(esc(p.t.it), esc(p.t.en))}</h3><p>${bi(esc(p.s.it), esc(p.s.en))}</p>
+  ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${bi("Leggi l'articolo ↗", "Read the post ↗")}</a>` : `<button type="button" data-p="${i}">${bi("Leggi →", "Read →")}</button>`}
+</article>`).join(""); applyLang(); };
+renderPosts(BLOG);
+loadBlog();
+
+const dlg = document.getElementById("dlg");
+document.getElementById("posts").addEventListener("click", e => {
+  const b = e.target.closest("button[data-p]"); if (!b) return;
+  const p = POSTS[+b.dataset.p];
+  document.getElementById("dlgBody").innerHTML = `<span class="k" style="color:var(--acc);font-weight:600">Coach Life Story</span><h3>${bi(esc(p.t.it), esc(p.t.en))}</h3><time style="color:var(--mut)"><span data-date="${p.d}"></span></time>${bi(p.testo.it, p.testo.en)}`;
+  try { dlg.showModal(); } catch (_) { dlg.setAttribute("open", ""); }
+});
+dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+document.getElementById("chan").innerHTML = CONTACTS.map(c => `<a href="${esc(c.h)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${SVG[c.i]}</svg><div><small>${esc(c.l)}</small><span>${esc(c.v)}</span></div></a>`).join("");
+
+if (CV_URL) {
+  document.querySelectorAll(".cvbtn").forEach(a => { a.href = CV_URL; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("download", "CV-Federico-Fagiani.pdf"); });
+  document.getElementById("cvTxt").innerHTML = bi("Carriera completa, ruoli e competenze in un unico documento.", "Full career, roles and skills in one document.");
+} else {
+  document.getElementById("cvMain").setAttribute("aria-disabled", "true");
+}
+
+/* Download del CV: nel visualizzatore di Claude passa da claude.use("downloads"); altrove resta il link normale */
+if (CV_URL && window.claude && typeof window.claude.use === "function") {
+  window.claude.use("downloads").then(dl => {
+    if (!dl) return;
+    document.querySelectorAll(".cvbtn").forEach(a => a.addEventListener("click", async e => {
+      e.preventDefault();
+      try {
+        const r = await fetch(CV_URL);
+        if (!r.ok) throw new Error("fetch");
+        const data = await r.blob();
+        await dl.save({ filename: "CV-Federico-Fagiani.pdf", data });
+      } catch (_) { window.open(CV_URL, "_blank", "noopener"); }
+    }));
+  }).catch(() => {});
+}
+
+const vd=document.getElementById("vcdlg");
+/* Visual CV: clic sull'immagine = adattata allo schermo; "piena risoluzione" = dimensione reale, da scorrere. Clic sull'immagine aperta = cambia modalita'. */
+const openVc=full=>{vd.classList.toggle("full",!!full);try{vd.showModal()}catch(_){vd.setAttribute("open","")}};
+document.getElementById("vcOpen").addEventListener("click",()=>openVc(false));
+const vcFull=document.querySelector("#visualcv .btn.fill");
+if(vcFull)vcFull.addEventListener("click",e=>{e.preventDefault();openVc(true)});
+vd.querySelector(".x").addEventListener("click",()=>vd.close());
+vd.addEventListener("click",e=>{if(e.target===vd)vd.close();else if(e.target.tagName==="IMG")vd.classList.toggle("full")});
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const root = document.documentElement;
+const sel = document.getElementById("langSel");
+const setL = l => {
+  if (!LANGS.includes(l)) l = "it";
+  curLang = l; root.dataset.l = l;
+  root.lang = l === "zh" ? "zh-CN" : l;
+  root.dir = l === "fa" ? "rtl" : "ltr";
+  if (sel) sel.value = l;
+  applyLang();
+  try { localStorage.setItem("ff-lang", l); } catch (_) {}
+};
+if (sel) sel.addEventListener("change", () => setL(sel.value));
+let startL = "it";
+try {
+  const s = localStorage.getItem("ff-lang");
+  if (s && LANGS.includes(s)) startL = s;
+  else { const n = (navigator.languages || [navigator.language || ""]).map(x => String(x).slice(0, 2).toLowerCase()).find(x => LANGS.includes(x)); if (n) startL = n; }
+} catch (_) {}
+setL(startL);
+}
+</script>
+</body>
+</html>
