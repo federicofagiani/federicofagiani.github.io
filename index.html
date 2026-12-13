@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Federico Fagiani – Volleyball Coach</title>
-<meta name="claude:search" content="Sito personale di un allenatore di pallavolo: profilo, carriera stagione per stagione, trofei con foto, allenatori e giocatori con cui ha lavorato, strumenti di analisi dati, blog e contatti. Pagina unica a scorrimento con testi in italiano e inglese, intestazione chiara con pannello grafite tagliato a freccia, accenti rossi e un visual CV ingrandibile. È un portfolio o curriculum online da coach.">
+<meta name="claude:search" content="Sito personale di un allenatore di pallavolo: profilo, carriera stagione per stagione, trofei con foto, una galleria di foto e video filtrabile, allenatori e giocatori con cui ha lavorato, strumenti di analisi dati, blog e contatti. Pagina unica a scorrimento con testi in italiano e inglese, intestazione chiara con pannello grafite tagliato a freccia, accenti rossi e un visual CV ingrandibile. È un portfolio o curriculum online da coach.">
 <meta name="description" content="Federico Fagiani – allenatore di pallavolo, assistant coach Hokkaido Yellow Stars (SV.League). Carriera, trofei, strumenti di analisi e blog Coach Life Story.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,6 +53,7 @@ nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opa
     <a href="#visualcv">Visual CV</a>
     <a href="#carriera"><span data-t data-en="Career">Carriera</span></a>
     <a href="#trofei"><span data-t data-en="Titles">Trofei</span></a>
+    <a href="#galleria"><span data-t data-en="Gallery">Galleria</span></a>
     <a href="#persone"><span data-t data-en="People">Persone</span></a>
     <a href="#strumenti"><span data-t data-en="Tools">Strumenti</span></a>
     <a href="#blog">Blog</a>
@@ -207,6 +208,36 @@ nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opa
     <figure class="g5"><img src="img/verona.jpg" alt="Federico Fagiani in panchina con Rana Verona" loading="lazy" style="object-position:50% 20%"><figcaption><b>Rana Verona</b>SuperLega 2023-24</figcaption></figure>
   </div>
 </div></section>
+
+<style>
+#galleria{background:var(--court2);color:#fff}
+#galleria .lead{color:#c9d0d5}
+.gf{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.gf button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff55;background:none;color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.gf button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-top:24px}
+.gg button{position:relative;display:block;aspect-ratio:4/5;padding:0;border:0;border-radius:6px;overflow:hidden;background:#0b1216;cursor:zoom-in;color:#fff;text-align:start}
+.gg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gg button:hover img{transform:scale(1.04)}
+.gg .c{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(#0000,#000d);font-size:13.5px;line-height:1.35}
+.gg .c b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif}
+.gg .play{position:absolute;top:50%;left:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.gg .play::after{content:"";border-left:20px solid #fff;border-top:12px solid #0000;border-bottom:12px solid #0000;margin-left:5px}
+#gdlg{border:0;padding:0;background:#000;color:#fff;width:min(96vw,1300px);max-height:94vh;border-radius:8px}
+#gdlg::backdrop{background:#000d}
+#gdlg .st{display:grid;place-items:center;height:min(80vh,900px)}
+#gdlg .st img,#gdlg .st video{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#gdlg .bar{display:flex;align-items:center;gap:12px;padding:10px 14px}
+#gdlg .bar p{margin:0 auto 0 0;font-size:14.5px}#gdlg .bar b{display:block;font:700 20px/1.15 "Barlow Condensed",sans-serif}
+#gdlg .bar button{min-width:44px;min-height:44px;border-radius:999px;border:1.5px solid #ffffff55;background:none;color:#fff;font-size:20px;cursor:pointer}
+</style>
+<section class="band" id="galleria"><div class="wrap">
+  <h2><span data-t data-en="Gallery">Galleria</span></h2>
+  <p class="lead"><span data-t data-en="Moments from the court and the bench, in Japan and Italy.">Momenti dal campo e dalla panchina, in Giappone e in Italia.</span></p>
+  <div class="gf" id="gf" role="group" aria-label="Filtro galleria"></div>
+  <div class="gg" id="gg"></div>
+</div></section>
+<dialog id="gdlg" aria-label="Foto"><div class="st" id="gst"></div><div class="bar"><p id="gcap"></p><button type="button" id="gprev" aria-label="Precedente">‹</button><button type="button" id="gnext" aria-label="Successiva">›</button><button type="button" id="gx" aria-label="Chiudi">×</button></div></dialog>
 
 <style>
 #persone{background:var(--soft)}
@@ -374,7 +405,7 @@ const PLAYER_MORE = [
  {t:"Middelfart VK", it:"Nikolaj Hjorth, Jacob Stein Brinck, Anders Bay Als, Kasper Rode Nielsen, Frederik Kreuzfeldt, Mads Ellinge Qvist, Morten Overgaard, Martijn Kibsgaard, Oliver Tranberg Jensen, Jeppe Back Vinkel, Mathias Elm Pedersen"},
  {t:"Italia U19", en:"Italy U19", it:"Lorenzo Sperotto, Marco Rocco Panciocco, Matheus Motzo, Filippo Federici, Filippo Maccabruni, Davide Gardini, Diego Cantagalli, Francesco Recine, Manuel Bussolari, Lorenzo Cortesia, Giovanni Maria Gargiulo, Leonardo Focosi"},
  {t:"Italia U17", en:"Italy U17", it:"Piervito Disabato, Alessandro Gianotti, Ludovico Scardia, Leonardo Ferrato, Marco Pedrinelli, Tommaso Stefani, Gianluca Dal Corso, Francesco Leoni, Alberto Pol, Simone Falgari, Manuel Biasotto"},
- {t:"Club Italia Roma", it:"Paolo Zonca, Gabriele Di Martino, Marco Rocco Panciocco, Edoardo Caneschi, Alessandro Piccinelli, Alessandro Tofoli, Davide Gardini, Marco Palmigiani, Pietro Margutti, Filippo Federici, Filippo Maccabruni, Matheus Motzo, Leandro Mosca, Alessandro Gaia, Alessandro Marta, Claudio Osak, Francesco Zoppellari, Gianluca Galassi, Alberto Baldazzi, Andrea Rondoni, Antonino Imbesi, Fabrizio Garofolo, Leonardo Baciocco, Matteo Beltrami, Roberto Russo"},
+ {t:"Club Italia Roma", it:"Paolo Zonca, Gabriele Di Martino, Marco Rocco Panciocco, Edoardo Caneschi, Alessandro Piccinelli, Alessandro Tofoli, Davide Gardini, Marco Palmigiani, Pietro Margutti, Filippo Federici, Filippo Maccabruni, Matheus Motzo, Leandro Mosca, Alessandro Gaia, Alessandro Marta, Claudio Osak, Francesco Zoppellari, Gianluca Galassi, Antonino Imbesi, Fabrizio Garofolo, Leonardo Baciocco, Roberto Russo"},
  {t:"UCAM Voleibol Murcia (femminile)", en:"UCAM Voleibol Murcia (women)", it:"Aida Etxebarría, Alba Marco, Alicia García, Ana Molina, Andrea Soto, Beatriz Valera, Daymaris García-Calvo, Diane Seely, Hannah Deede, Laura Sánchez, Lucía Sánchez, Marina Parra, María Cádiz, María Paz Díaz, Pilar Egea, Rocío Vives, Yolanda Ros"}
 ];
 
@@ -548,6 +579,68 @@ if (CV_URL && window.claude && typeof window.claude.use === "function") {
     }));
   }).catch(() => {});
 }
+
+/* ===== GALLERIA: per aggiungere una foto, metti il file in img/gal/ (versione grande + "-t" piccola) e aggiungi una riga qui ===== */
+const GALLERY = [
+ {f:"ys-campo", g:"ys", it:"In campo", en:"On court", p:"50% 25%"},
+ {f:"ys-tablet", g:"ys", it:"Dati alla mano", en:"Data in hand", p:"40% 30%"},
+ {f:"ys-timeout", g:"ys", it:"Time-out contro i Tokyo Great Bears", en:"Time-out against Tokyo Great Bears", p:"40% 50%"},
+ {f:"ys-giocatori", g:"ys", it:"Con i giocatori", en:"With the players", p:"45% 30%"},
+ {f:"ys-campioni", g:"ys", it:"Campioni East Conference 2025-26", en:"East Conference champions 2025-26", p:"50% 50%"},
+ {f:"ys-bordo", g:"ys", it:"A bordo campo", en:"Courtside", p:"40% 30%"},
+ {f:"ys-panchina", g:"ys", it:"In panchina", en:"On the bench", p:"70% 40%"},
+ {f:"ys-tavolo", g:"ys", it:"Al tavolo del segnapunti", en:"By the scorer's table", p:"45% 40%"},
+ {f:"vr-confronto", g:"vr", it:"Confronto in panchina", en:"Bench talk", p:"38% 50%"},
+ {f:"vr-video", g:"vr", it:"Video: esultanza in panchina", en:"Video: celebrating on the bench", p:"50% 40%", v:1},
+ {f:"vr-trento", g:"vr", it:"In trasferta a Trento", en:"Away at Trento", p:"75% 40%"},
+ {f:"vr-esulta", g:"vr", it:"L'esultanza", en:"Celebrating", p:"80% 40%"},
+ {f:"vr-lube", g:"vr", it:"In trasferta contro la Lube", en:"Away at Lube", p:"75% 40%"},
+ {f:"vr-arrivo", g:"vr", it:"Arrivo al palazzetto", en:"Arriving at the arena", p:"40% 30%"},
+ {f:"jt-campioni", g:"jt", it:"Campioni V.League 2019-20", en:"V.League champions 2019-20", p:"50% 25%"},
+ {f:"ev-perugia", g:"ev", it:"Con la Sir Susa Scai Perugia", en:"With Sir Susa Scai Perugia", p:"50% 30%"},
+ {f:"ev-sunbirds", g:"ev", it:"Con i Sunbirds", en:"With the Sunbirds", p:"50% 30%"},
+ {f:"ev-perugia-sunbirds", g:"ev", it:"Con Perugia e Sunbirds", en:"With Perugia and the Sunbirds", p:"50% 30%"}
+];
+const GROUPS = {ys:["Hokkaido Yellow Stars"], vr:["Rana Verona"], jt:["JTEKT Stings"], ev:["Eventi","Events"]};
+const gsub = g => GROUPS[g][1] ? bi(GROUPS[g][0], GROUPS[g][1]) : GROUPS[g][0];
+let gSel = "all", gList = GALLERY;
+const gg = document.getElementById("gg"), gf = document.getElementById("gf");
+gf.innerHTML = [["all", bi("Tutte","All")]].concat(Object.keys(GROUPS).map(g => [g, gsub(g)])).map(([k, l]) => `<button type="button" data-g="${k}" aria-pressed="${k === "all"}">${l}</button>`).join("");
+const renderGal = () => {
+  gList = gSel === "all" ? GALLERY : GALLERY.filter(x => x.g === gSel);
+  gg.innerHTML = gList.map((x, i) => `<button type="button" data-i="${i}" aria-label="${esc(x.it)}"><img src="img/gal/${x.f}-t.jpg" alt="${esc(x.it)}" loading="lazy" style="object-position:${x.p}">${x.v ? '<span class="play" aria-hidden="true"></span>' : ""}<span class="c"><b>${bi(esc(x.it), esc(x.en))}</b>${gsub(x.g)}</span></button>`).join("");
+  applyLang();
+};
+gf.addEventListener("click", e => {
+  const b = e.target.closest("button[data-g]"); if (!b) return;
+  gSel = b.dataset.g;
+  gf.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderGal();
+});
+const gd = document.getElementById("gdlg"), gst = document.getElementById("gst");
+let gCur = 0;
+const showG = i => {
+  gCur = (i + gList.length) % gList.length;
+  const x = gList[gCur];
+  gst.innerHTML = x.v ? `<video src="img/gal/${x.f}.mp4" poster="img/gal/${x.f}-t.jpg" controls playsinline autoplay></video>` : `<img src="img/gal/${x.f}.jpg" alt="${esc(x.it)}">`;
+  document.getElementById("gcap").innerHTML = `<b>${bi(esc(x.it), esc(x.en))}</b>${gsub(x.g)}`;
+  applyLang();
+};
+gg.addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  showG(+b.dataset.i);
+  try { gd.showModal(); } catch (_) { gd.setAttribute("open", ""); }
+});
+document.getElementById("gprev").addEventListener("click", () => showG(gCur - 1));
+document.getElementById("gnext").addEventListener("click", () => showG(gCur + 1));
+document.getElementById("gx").addEventListener("click", () => gd.close());
+gd.addEventListener("close", () => { gst.innerHTML = ""; });
+gd.addEventListener("click", e => { if (e.target === gd) gd.close(); });
+gd.addEventListener("keydown", e => { if (e.key === "ArrowLeft") showG(gCur - 1); else if (e.key === "ArrowRight") showG(gCur + 1); });
+let gTx = null;
+gst.addEventListener("touchstart", e => { gTx = e.touches[0].clientX; }, {passive: true});
+gst.addEventListener("touchend", e => { if (gTx === null) return; const d = e.changedTouches[0].clientX - gTx; if (Math.abs(d) > 50) showG(gCur + (d < 0 ? 1 : -1)); gTx = null; });
+renderGal();
 
 const vd=document.getElementById("vcdlg");
 /* Visual CV: clic sull'immagine = adattata allo schermo; "piena risoluzione" = dimensione reale, da scorrere. Clic sull'immagine aperta = cambia modalita'. */
