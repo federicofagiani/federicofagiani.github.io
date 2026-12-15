@@ -253,7 +253,7 @@ nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opa
 .pc .av::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--acc)}
 .pc .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pc .av b{font:800 64px/1 "Barlow Condensed",sans-serif;color:#ffffffd9;letter-spacing:1px}
-.pc .cc{position:absolute;top:10px;right:10px;font:700 12px Inter,sans-serif;color:#fff;background:#0007;border:1px solid #fff5;border-radius:4px;padding:2px 6px}
+.pc .cc{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:6px;font:700 12px Inter,sans-serif;color:#fff;background:#0007;border:1px solid #fff5;border-radius:4px;padding:2px 6px}.pc .cc svg{width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px #0004}
 .pc .t{padding:12px 14px 14px}
 .pc h4{margin:0;font:700 21px/1.1 "Barlow Condensed",sans-serif}
 .pc p{margin:4px 0 0;font-size:13.5px;color:var(--mut);line-height:1.4}
@@ -407,11 +407,11 @@ const TROPHIES = [
 
 /* Persone: aggiungi foto:'img/nome.jpg' quando hai le foto */
 const COACHES = [
- {n:"Toru Uesugi", c:"JPN", it:"Hokkaido Yellow Stars · SV.League 2026-27", en:"Hokkaido Yellow Stars · SV.League 2026-27"},
- {n:"Radostin Stoytchev", c:"BUL", it:"Rana Verona · SuperLega 2023-24", en:"Rana Verona · SuperLega 2023-24"},
- {n:"Shinji Takahashi", c:"JPN", it:"JTEKT Stings · 2018-21, campioni 2019-20", en:"JTEKT Stings · 2018-21, 2019-20 champions"},
- {n:"Yuya Hamasaki", c:"JPN", it:"Hokkaido Yellow Stars · promozione in SV.League", en:"Hokkaido Yellow Stars · promotion to SV.League"},
- {n:"Mario Barbiero", c:"ITA", it:"Nazionale giovanile U17-U19 · Club Italia", en:"Italy youth national team U17-U19 · Club Italia"}
+ {n:"Toru Uesugi", flag:1, c:"JPN", it:"Hokkaido Yellow Stars · SV.League 2026-27", en:"Hokkaido Yellow Stars · SV.League 2026-27"},
+ {n:"Radostin Stoytchev", flag:1, c:"BUL", it:"Rana Verona · SuperLega 2023-24", en:"Rana Verona · SuperLega 2023-24"},
+ {n:"Shinji Takahashi", flag:1, c:"JPN", it:"JTEKT Stings · 2018-21, campioni 2019-20", en:"JTEKT Stings · 2018-21, 2019-20 champions"},
+ {n:"Yuya Hamasaki", flag:1, c:"JPN", it:"Hokkaido Yellow Stars · promozione in SV.League", en:"Hokkaido Yellow Stars · promotion to SV.League"},
+ {n:"Mario Barbiero", flag:1, c:"ITA", it:"Nazionale giovanile U17-U19 · Club Italia", en:"Italy youth national team U17-U19 · Club Italia"}
 ];
 const COACH_MORE = [];
 const PLAYERS = [
@@ -563,7 +563,13 @@ document.getElementById("tro").innerHTML = TROPHIES.map(t => `<div><b>${t.n}</b>
 
 
 const ini = n => n.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
-const card = p => `<article class="pc"><div class="av">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}" loading="lazy">` : `<b>${esc(ini(p.n))}</b>`}<span class="cc">${esc(p.c)}</span></div><div class="t"><h4>${esc(p.n)}</h4><p>${bi(esc(p.it), esc(p.en))}</p></div></article>`;
+/* Bandierine (solo per gli allenatori: flag:1) */
+const FLAG = {
+ JPN:'<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
+ BUL:'<rect width="30" height="20" fill="#d62612"/><rect width="30" height="13.4" fill="#00966e"/><rect width="30" height="6.7" fill="#fff"/>',
+ ITA:'<rect width="30" height="20" fill="#ce2b37"/><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#009246"/>'
+};
+const card = p => `<article class="pc"><div class="av">${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.n)}" loading="lazy">` : `<b>${esc(ini(p.n))}</b>`}<span class="cc">${p.flag && FLAG[p.c] ? `<svg viewBox="0 0 30 20" aria-hidden="true">${FLAG[p.c]}</svg>` : ""}${esc(p.c)}</span></div><div class="t"><h4>${esc(p.n)}</h4><p>${bi(esc(p.it), esc(p.en))}</p></div></article>`;
 const more = m => `<div><b>${bi(esc(m.t), esc(m.en || m.t))}</b><p>${esc(m.it)}</p></div>`;
 const more2 = m => `<div><b>${esc(m.t)}</b><p>${bi(esc(m.it), esc(m.en))}</p></div>`;
 document.getElementById("coaches").innerHTML = COACHES.map(card).join("");
