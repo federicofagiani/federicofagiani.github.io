@@ -46,6 +46,7 @@ nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opa
 .lang button{background:none;border:0;color:#fff;font:600 13px Inter,sans-serif;padding:8px 12px;cursor:pointer;min-height:36px}
 .lang button[aria-pressed=true]{background:#fff;color:var(--court2)}
 @media(max-width:760px){nav{padding-block:8px}nav .links{order:3;width:100%}}
+@media(min-width:761px){nav{flex-wrap:nowrap}nav .links{flex:0 1 auto;min-width:0}}@media(max-width:1360px){nav .links a{padding:10px 7px;font-size:14.5px}}
 </style>
 <nav aria-label="Menu">
   <a class="logo" href="#top">FEDERICO <b>FAGIANI</b></a>
@@ -57,6 +58,7 @@ nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opa
     <a href="#galleria"><span data-t data-en="Gallery">Galleria</span></a>
     <a href="#persone"><span data-t data-en="People">Persone</span></a>
     <a href="#strumenti"><span data-t data-en="Tools">Strumenti</span></a>
+    <a href="#media">Media</a>
     <a href="#blog">Blog</a>
     <a href="#contatti"><span data-t data-en="Contact">Contatti</span></a>
   </div>
@@ -284,6 +286,35 @@ nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opa
   <p class="lead"><span data-t data-en="Starting from DataVolley and Volleystudio .dvw files, I turn the paper sheets I used to fill in by hand into web apps to prepare matches, study opponents and make decisions on the bench.">Partendo dai file .dvw di DataVolley e Volleystudio trasformo i fogli che usavo su carta in applicazioni web per preparare le partite, studiare gli avversari e decidere in panchina.</span></p>
   <div class="tools" id="tools"></div>
 </div></section>
+
+<style>
+#media{background:var(--court);color:#fff}
+#media .lead{color:#c9d0d5}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.mc{display:flex;flex-direction:column;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;overflow:hidden}
+.mc .th{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#0b1216;cursor:pointer;overflow:hidden}
+.mc .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mc .th:hover img{transform:scale(1.04)}
+.mc .th .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--acc);box-shadow:0 8px 24px #0006}
+.mc .th .play::after{content:"";position:absolute;left:26px;top:20px;border:12px solid transparent;border-left:19px solid #fff;border-right:0}
+.mc .bd{display:flex;flex-direction:column;gap:8px;padding:18px 20px 16px;flex:1}
+.mc .kd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:600}
+.mc .kd .k{color:#ff6b78}.mc .kd .lg{border:1px solid #ffffff44;border-radius:6px;padding:1px 6px;font-size:12px;color:#c9d0d5}
+.mc h3{font:600 18px/1.35 Inter,system-ui,sans-serif;margin:0;flex:1}
+.mc .src{font-size:14px;color:#aeb8bf}.mc h3{unicode-bidi:plaintext}[dir=rtl] .mc h3{text-align:right}
+.mc a.go,.mc button.go{align-self:flex-start;font:600 15px Inter,sans-serif;color:#fff;background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:none;border-bottom:2px solid var(--acc)}
+#mdlg{max-width:min(980px,96vw);background:#000}
+#mdlg .in{padding:0;max-height:none;overflow:visible}
+#mdlg .fr{position:relative;aspect-ratio:16/9}#mdlg iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mdlg .in{padding:52px 0 0;position:relative}#mdlg .ytl{display:inline-block;margin:10px 14px 12px;color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;border-bottom:2px solid var(--acc)}#mdlg .fr.pg{aspect-ratio:auto;max-height:calc(100vh - 120px);overflow:auto;background:#fff}#mdlg .fr.pg img{display:block;width:100%;height:auto}.mc .th.im img{object-fit:cover;object-position:50% 20%}#mdlg .x{position:absolute;top:4px;right:4px;float:none;background:#ffffff22;color:#fff}
+</style>
+<section class="band" id="media"><div class="wrap">
+  <h2><span data-t data-en="Interviews, podcasts and articles">Interviste, podcast e articoli</span></h2>
+  <p class="lead"><span data-t data-en="What I have told and what has been written about me: videos, podcasts and articles from newspapers, leagues, clubs and volleyball websites, in Italy, Japan and around the world.">Quello che ho raccontato e quello che hanno scritto di me: video, podcast e articoli di giornali, leghe, club e siti di pallavolo, in Italia, in Giappone e nel mondo.</span></p>
+  <div class="gf" id="mf" role="group" aria-label="Filtro media"></div>
+  <div class="mg" id="mg"></div>
+</div></section>
+<dialog id="mdlg"><div class="in"><button class="x" type="button" aria-label="Chiudi">×</button><div class="fr" id="mfr"></div></div></dialog>
 
 <style>
 .bloghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
@@ -517,6 +548,9 @@ function applyLang() {
     if (el.dataset.k === undefined) el.dataset.k = el.textContent;
     el.textContent = trK(el.dataset.k, el.dataset.en);
   });
+  document.querySelectorAll("[data-ym]").forEach(el => {
+    try { el.textContent = new Date(el.dataset.ym + "-15T12:00:00").toLocaleDateString(LOC[curLang] || "en-GB", {month:"long", year:"numeric"}); } catch (_) { el.textContent = el.dataset.ym; }
+  });
   document.querySelectorAll("[data-date]").forEach(el => {
     try { el.textContent = new Date(el.dataset.date + "T12:00:00").toLocaleDateString(LOC[curLang] || "en-GB", {day:"numeric", month:"long", year:"numeric"}); } catch (_) { el.textContent = el.dataset.date; }
   });
@@ -644,6 +678,86 @@ let gTx = null;
 gst.addEventListener("touchstart", e => { gTx = e.touches[0].clientX; }, {passive: true});
 gst.addEventListener("touchend", e => { if (gTx === null) return; const d = e.changedTouches[0].clientX - gTx; if (Math.abs(d) > 50) showG(gCur + (d < 0 ? 1 : -1)); gTx = null; });
 renderGal();
+
+/* ===== MEDIA: per aggiungere un'intervista o un articolo aggiungi una riga qui (t = video | podcast | articolo | intervista; d = data AAAA-MM-GG, AAAA-MM o AAAA; l = lingua; yt = codice video YouTube) ===== */
+const MEDIA = [
+ {t:"podcast", d:"2026-05-07", l:"IT", s:"Volley in Barba (podcast)", ti:"Episodio 191 – Volley in Giappone: Federico Fagiani", u:"https://www.spreaker.com/podcast/volley-in-barba--6350213"},
+ {t:"intervista", d:"2026-04-26", l:"IT", s:"iVolleymagazine", ti:"LeNostreInterviste – Federico Fagiani, un italiano vincente in Giappone", u:"https://www.ivolleymagazine.it/2026/04/26/pallavolo-lenostreinterviste-federico-fagiani-un-italiano-vincente-in-giappone/"},
+ {t:"articolo", d:"2026-04-15", l:"IT", s:"Corriere dello Sport", ti:"Federico Fagiani: il tecnico italiano vince ancora in Giappone", u:"https://www.corrieredellosport.it/news/volley/2026/04/15-147983796/federico_fagiani_il_tecnico_italiano_vince_ancora_in_giappone"},
+ {t:"articolo", d:"2026-04-15", l:"IT", s:"Tuttosport", ti:"Per Federico Fagiani altro trionfo giapponese", u:"https://www.tuttosport.com/news/pallavolo/2026/04/15-147983800/per_federico_fagiani_altro_trionfo_giapponese"},
+ {t:"articolo", d:"2025-07-26", l:"JA", s:"バレーボールキング · Yahoo!ニュース", ti:"北海道イエロースターズが今季のスタッフ新体制を発表！", u:"https://news.yahoo.co.jp/articles/23092e56b20e52912bfa7d28a540d915130f0e20"},
+ {t:"articolo", d:"2024-06-19", l:"IT", s:"iVolleymagazine", ti:"Pallavolo Giappone – Federico Fagiani torna nel paese del Sol Levante: è il nuovo tecnico dell'Hokkaido Yellow Stars Club", u:"https://www.ivolleymagazine.it/2024/06/19/volleyball-pallavolo-giappone-federico-fagiani-torna-nel-paese-del-sol-levante-e-il-nuovo-tecnico-dellhokkaido-yellow-stars-club/"},
+ {t:"articolo", d:"2024", l:"JA", s:"Hokkaido Yellow Stars", ti:"Federico Fagiani（フェデリコ・ファジャーニ）コーチ新加入のお知らせ", u:"https://hy-stars.jp/news/posts_news_1643/"},
+ {t:"articolo", d:"2023-08-29", l:"EN", s:"Lega Pallavolo Serie A", ti:"Rana Verona technical staff", u:"https://www.legavolley.it/2023/rana-verona-technical-staff/?lang=en"},
+ {t:"articolo", d:"2023-08-05", l:"IT", s:"Volleynews", ti:"Sarà Federico Fagiani il terzo allenatore della Rana Verona", u:"https://www.volleynews.it/sara-federico-fagiani-il-terzo-allenatore-della-rana-verona/"},
+ {t:"articolo", d:"2023-08-04", l:"IT", s:"Verona Volley", ti:"Federico Fagiani è il terzo allenatore di Rana Verona", u:"https://www.veronavolley.it/it-it/federico-fagiani-e-il-terzo-allenatore-di-rana-verona.aspx"},
+ {t:"articolo", d:"2023-08-04", l:"EN", s:"Lega Pallavolo Serie A", ti:"Federico Fagiani assistant coach", u:"https://legavolley.it/2023/federico-fagiani-assistant-coach/?lang=en"},
+ {t:"articolo", d:"2023-05-26", l:"IT", s:"Volleynews", ti:"Federico Fagiani lascia gli JTEKT Stings. In partenza anche Nishida", u:"https://www.volleynews.it/federico-fagiani-lascia-gli-jtekt-stings-in-partenza-anche-nishida/"},
+ {t:"articolo", d:"2023-02-14", l:"JA", s:"バレーボールマガジン", ti:"天皇杯優勝のジェイテクト ファジャーニ監督、本間隆太主将、MVP柳田将洋が大村秀章・愛知県知事を表敬訪問", u:"https://volleyballmagazine.jp/648737/"},
+ {t:"articolo", d:"2023-01-02", l:"IT", s:"FIPAV Lazio", ti:"La Pallavolo Laziale trionfa anche in Giappone con Federico Fagiani", u:"https://www.fipavlazio.net/viterbo/la-pallavolo-laziale-trionfa-anche-in-giappone-con-federico-fagiani"},
+ {t:"articolo", d:"2022-12-21", l:"IT", s:"Tuttosport", ti:"Fagiani, un allenatore italiano vince in Giappone", u:"https://www.tuttosport.com/news/pallavolo/2022/12/21-101375442/fagiani_un_allenatore_italiano_vince_in_giappone"},
+ {t:"intervista", d:"2022-05-05", l:"JA", s:"毎日新聞 · Yahoo!ニュース", ti:"ジェイテクトのファジャーニ監督「黒鷲旗は今季最も一丸となった」", u:"https://news.yahoo.co.jp/articles/03882cd55d1438f38c92aa8c262b8b9110e1c618"},
+ {t:"video", d:"2022", l:"IT", s:"YouTube", ti:"Volley. L'avventura di Federico Fagiani nel Sol Levante", yt:"tPr-Wp6IymM"},
+ {t:"video", d:"2021-10-28", l:"IT", s:"Volleyball.it · #VogliaDiVolley", ti:"#VogliaDiVolley: con Federico Fagiani, allenatore nella \"Terra del Sol Levante\"", yt:"bRzgp2PecPY"},
+ {t:"articolo", d:"2021-06-15", l:"IT", s:"Volleynews", ti:"Federico Fagiani promosso a primo allenatore degli JTEKT Stings", u:"https://www.volleynews.it/federico-fagiani-promosso-a-primo-allenatore-degli-jtekt-stings/"},
+ {t:"articolo", d:"2021", l:"EN", s:"World of Volley", ti:"JPN M: Young Italian expert appointed as new Stings head coach", u:"https://worldofvolley.com/latest_news/othercountries/301624/jpn-m-young-italian-expert-appointed-as-new-stings-head-coach.html"},
+ {t:"intervista", d:"2021-01-11", l:"IT", s:"Il Messaggero · Roma Sport", ti:"Federico accende il Sol Levante", im:"img/media/messaggero-2021.jpg"},
+ {t:"intervista", d:"2021-01-11", l:"IT", s:"Volleynews", ti:"Il Giappone di Federico Fagiani: «Sulle Olimpiadi c'è qualche dubbio»", u:"https://www.volleynews.it/il-giappone-di-federico-fagiani-sulle-olimpiadi-ce-qualche-dubbio/"},
+ {t:"intervista", d:"2020-03-02", l:"IT", s:"iVolleymagazine", ti:"Pallavolo Giappone – Federico Fagiani: il volley di casa nostra mette una firma anche nel titolo della Jtekt Stings", u:"https://www.ivolleymagazine.it/2020/03/02/pallavolo-giappone-federico-fagiani-il-volley-di-casa-nostra-mettere-una-firma-anche-nel-titolo-della-jtekt-stings/"},
+ {t:"video", d:"2020", l:"EN", s:"YouTube", ti:"Federico Fagiani", yt:"od-h0cMVhNg"},
+ {t:"intervista", d:"2020-06-10", l:"JA", s:"バレーボールマガジン", ti:"ジェイテクト初Ｖ支えたイタリア人コーチが見た日本バレー「細部にこだわるところが良い」", u:"https://volleyballmagazine.jp/40040/"},
+ {t:"articolo", d:"2018", l:"DA", s:"Volleyligaen", ti:"Årets hold i Volleyligaen · Træner 2018: Federico Fagiani, Middelfart VK", u:"https://volleyligaen.dk/aarets-hold/"},
+ {t:"articolo", d:"2017-08-17", l:"IT", s:"Corriere dello Sport", ti:"Volley: Under 19, domani l'esordio mondiale dell'Italia", u:"https://www.corrieredellosport.it/news/volley/nazionali-volley/2017/08/17-29376451/volley_under_19_domani_l_esordio_mondiale_dell_italia"},
+ {t:"articolo", d:"2017-07-29", l:"IT", s:"Tuttosport", ti:"L'Italia vince la medaglia d'oro (EYOF 2017, Győr)", u:"https://www.tuttosport.com/news/pallavolo/nazionali/2017/07/29-28560859/l_italia_vince_la_medaglia_d_oro"},
+ {t:"articolo", d:"2017-07", l:"EN", s:"World of Volley", ti:"ECH U17 M: Italy on the roof of Europe", u:"https://worldofvolley.com/latest_news/cev/86824/ech-u17-m-italy-on-the-roof-of-europe.html"},
+ {t:"articolo", d:"2017-05", l:"IT", s:"OA Sport", ti:"Volley, definiti tutti gli staff dell'Italia. CT, allenatori, preparatori delle Nazionali azzurre", u:"https://www.oasport.it/2017/05/volley-definiti-tutti-gli-staff-dellitalia-ct-allenatori-preparatori-delle-nazionali-azzurre-blengini-e-mazzanti-per-le-seniores/"},
+ {t:"articolo", d:"2017-04-30", l:"IT", s:"Corriere dello Sport", ti:"Volley: Europei Under 19, l'Italia è d'argento!", u:"https://www.corrieredellosport.it/news/volley/coppe-volley/2017/04/30-25108224/volley_europei_under_19_l_italia_e_d_argento_"},
+ {t:"articolo", d:"2017-04-20", l:"IT", s:"Federazione Italiana Pallavolo", ti:"C. Europeo Under 19 Maschile: gli azzurrini sono arrivati in Ungheria", u:"https://www.federvolley.it/news/c-europeo-under-19-maschile-gli-azzurrini-sono-arrivati-ungheria"},
+ {t:"articolo", d:"2016-07-28", l:"IT", s:"Corriere dello Sport", ti:"Volley: Al via oggi l'8 Nations group U17M di Ostuni", u:"https://www.corrieredellosport.it/news/volley/nazionali-volley/2016/07/28-13841792/volley_al_via_oggi_l_8_nations_group_u17m_di_ostuni"},
+ {t:"articolo", d:"2016-02-26", l:"IT", s:"Federazione Italiana Pallavolo", ti:"Pallavolo Comunicato Federale del 26 febbraio 2016", u:"https://www.federvolley.it/pallavolo-comunicato-federale-del-26-febbraio-2016"},
+ {t:"articolo", d:"2016-02-26", l:"IT", s:"OA Sport", ti:"Volley, chi guida l'Italia nel 2016? Tutti gli staff: confermati Blengini e Bonitta", u:"https://www.oasport.it/2016/02/volley-chi-guida-litalia-nel-2016-tutti-gli-staff-confermati-blengini-e-bonitta-a-caccia-delle-olimpiadi/"}
+];
+const MKIND = {video:["Video","Video"], podcast:["Podcast","Podcast"], articolo:["Articolo","Article"], intervista:["Intervista","Interview"]};
+const MGO = {video:["Guarda il video","Watch the video"], podcast:["Ascolta il podcast ↗","Listen to the podcast ↗"], articolo:["Apri l'articolo ↗","Open the article ↗"], intervista:["Leggi l'intervista ↗","Read the interview ↗"]};
+const MFILT = [["all","Tutti","All"],["video","Video","Video"],["podcast","Podcast","Podcast"],["art","Articoli e interviste","Articles and interviews"]];
+let mSel = "all";
+const mf = document.getElementById("mf"), mg = document.getElementById("mg"), md = document.getElementById("mdlg"), mfr = document.getElementById("mfr");
+const mDate = d => d.length === 10 ? `<time data-date="${d}">${d}</time>` : d.length === 7 ? `<time data-ym="${d}">${d}</time>` : `<time>${d}</time>`;
+mf.innerHTML = MFILT.map(([k, it, en]) => `<button type="button" data-m="${k}" aria-pressed="${k === "all"}">${bi(it, en)}</button>`).join("");
+const renderMedia = () => {
+  const L = MEDIA.filter(x => mSel === "all" || (mSel === "art" ? (x.t === "articolo" || x.t === "intervista") : x.t === mSel));
+  const dk = d => d.length === 4 ? d + "-00-00" : d.length === 7 ? d + "-00" : d;
+  L.sort((a, b) => dk(b.d).localeCompare(dk(a.d)));
+  if (mSel === "all") L.sort((a, b) => (b.t === "video") - (a.t === "video"));
+  mg.innerHTML = L.map(x => {
+    const k = MKIND[x.t], g = MGO[x.t];
+    if (x.im) return `<article class="mc"><button type="button" class="th im" data-im="${esc(x.im)}" aria-label="${esc(x.ti)}"><img src="${esc(x.im)}" alt="" loading="lazy"></button><div class="bd"><div class="kd"><span class="k">${bi(k[0], k[1])}</span><span class="lg">${esc(x.l)}</span></div><h3 lang="${x.l.toLowerCase()}">${esc(x.ti)}</h3><div class="src">${esc(x.s)} · ${mDate(x.d)}</div><button type="button" class="go" data-im="${esc(x.im)}">${bi("Leggi l'intervista", "Read the interview")}</button></div></article>`;
+    const th = x.yt ? `<button type="button" class="th" data-yt="${esc(x.yt)}" aria-label="${esc(x.ti)}"><img src="https://i.ytimg.com/vi/${esc(x.yt)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="play" aria-hidden="true"></span></button>` : "";
+    const go = x.yt ? `<button type="button" class="go" data-yt="${esc(x.yt)}">${bi(g[0], g[1])}</button>` : `<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${bi(g[0], g[1])}</a>`;
+    return `<article class="mc">${th}<div class="bd"><div class="kd"><span class="k">${bi(k[0], k[1])}</span><span class="lg">${esc(x.l)}</span></div><h3 lang="${x.l.toLowerCase()}">${esc(x.ti)}</h3><div class="src">${esc(x.s)} · ${mDate(x.d)}</div>${go}</div></article>`;
+  }).join("");
+  applyLang();
+};
+mf.addEventListener("click", e => {
+  const b = e.target.closest("button[data-m]"); if (!b) return;
+  mSel = b.dataset.m;
+  mf.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderMedia();
+});
+mg.addEventListener("click", e => {
+  const c = e.target.closest("[data-im]");
+  if (c) { md.querySelectorAll(".ytl").forEach(a => a.remove()); mfr.className = "fr pg"; mfr.innerHTML = `<img src="${esc(c.dataset.im)}" alt="">`; try { md.showModal(); } catch (_) { md.setAttribute("open", ""); } return; }
+  const b = e.target.closest("[data-yt]"); if (!b) return;
+  md.querySelectorAll(".ytl").forEach(a => a.remove());
+  mfr.className = "fr";
+  mfr.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  mfr.insertAdjacentHTML("afterend", `<a class="ytl" href="https://www.youtube.com/watch?v=${encodeURIComponent(b.dataset.yt)}" target="_blank" rel="noopener">${bi("Apri su YouTube ↗", "Open on YouTube ↗")}</a>`); applyLang();
+  try { md.showModal(); } catch (_) { md.setAttribute("open", ""); }
+});
+md.querySelector(".x").addEventListener("click", () => md.close());
+md.addEventListener("close", () => { mfr.innerHTML = ""; md.querySelectorAll(".ytl").forEach(a => a.remove()); });
+md.addEventListener("click", e => { if (e.target === md) md.close(); });
+renderMedia();
 
 const vd=document.getElementById("vcdlg");
 /* Visual CV: clic sull'immagine = adattata allo schermo; "piena risoluzione" = dimensione reale, da scorrere. Clic sull'immagine aperta = cambia modalita'. */
