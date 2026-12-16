@@ -102,7 +102,7 @@ nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opa
   <div class="nums">
     <div><b>17</b><span data-t data-en="seasons on the bench">stagioni in panchina</span></div>
     <div><b>4</b><span data-t data-en="countries: Italy, Spain, Denmark, Japan">paesi: Italia, Spagna, Danimarca, Giappone</span></div>
-    <div><b>6</b><span data-t data-en="titles, trophies and awards">titoli, trofei e riconoscimenti</span></div>
+    <div><b>11</b><span data-t data-en="titles, trophies and awards">titoli, trofei e riconoscimenti</span></div>
     <div><b>8ª</b><span data-t data-en="season in Japan, since 2018">stagione in Giappone, dal 2018</span></div>
   </div>
 </header>
@@ -385,8 +385,8 @@ const CAREER = [
  {y:"2026/27", now:1, t:"Hokkaido Yellow Stars", c:"🇯🇵", it:"Assistant coach · SV.League (massima serie giapponese)", en:"Assistant coach · SV.League (Japan's top flight)"},
  {y:"2024–26", t:"Hokkaido Yellow Stars", it:"Assistant coach · V.League", en:"Assistant coach · V.League", w:{it:["Promozione in SV.League"],en:["Promotion to SV.League"]}},
  {y:"2023/24", t:"Rana Verona", it:"Assistant coach · SuperLega, staff di Radostin Stoytchev", en:"Assistant coach · SuperLega, Radostin Stoytchev's staff"},
- {y:"2021–23", t:"JTEKT Stings", it:"Capo allenatore · V.League Division 1", en:"Head coach · V.League Division 1", w:{it:["Coppa dell'Imperatore 2022"],en:["Emperor's Cup 2022"]}},
- {y:"2018–21", t:"JTEKT Stings", it:"Assistant coach · V.League Division 1", en:"Assistant coach · V.League Division 1", w:{it:["Campioni V.League 2019-20","Coppa dell'Imperatore 2020","Argento Kurowashiki"],en:["V.League champions 2019-20","Emperor's Cup 2020","Kurowashiki silver"]}},
+ {y:"2021–23", t:"JTEKT Stings", it:"Capo allenatore · V.League Division 1", en:"Head coach · V.League Division 1", w:{it:["Coppa dell'Imperatore 2022","Argento Kurowashiki"],en:["Emperor's Cup 2022","Kurowashiki silver"]}},
+ {y:"2018–21", t:"JTEKT Stings", it:"Assistant coach · V.League Division 1", en:"Assistant coach · V.League Division 1", w:{it:["Campioni V.League 2019-20","Coppa dell'Imperatore 2020"],en:["V.League champions 2019-20","Emperor's Cup 2020"]}},
  {y:"2017/18", t:"Middelfart VK", it:"Capo allenatore · Danimarca", en:"Head coach · Denmark", w:{it:["2° posto","Allenatore dell'anno"],en:["2nd place","Coach of the Year"]}},
  {y:"2015–18", t:"Italia U17 / U19", it:"Assistant coach · Nazionali giovanili maschili", en:"Assistant coach · Italy men's youth national teams", w:{it:["Oro Europeo U17 2017","Argento Europeo U19 2015","Argento Europeo U19 2017","Oro EYOF U19 2017","Mondiale U19 2015 · 5° posto","Mondiale U19 2017 · 9° posto"],en:["U17 European gold 2017","U19 European silver 2015","U19 European silver 2017","EYOF U19 gold 2017","U19 World Championship 2015 · 5th place","U19 World Championship 2017 · 9th place"]}},
  {y:"2015/16", t:"UCAM Voleibol Murcia", it:"Allenatore U16 femminile e assistente prima squadra · Spagna", en:"Women's U16 coach and first-team assistant · Spain"},
@@ -396,12 +396,19 @@ const CAREER = [
 ];
 
 const TROPHIES = [
+ {n:"2026-27", it:["Promozione in SV.League","Hokkaido Yellow Stars"], en:["Promotion to SV.League","Hokkaido Yellow Stars"]},
  {n:"2022", it:["Coppa dell'Imperatore","JTEKT Stings · da capo allenatore"], en:["Emperor's Cup","JTEKT Stings · as head coach"]},
+ {n:"2021-22", it:["Argento Kurowashiki","JTEKT Stings · da capo allenatore"], en:["Kurowashiki silver","JTEKT Stings · as head coach"]},
  {n:"2020", it:["Coppa dell'Imperatore","JTEKT Stings · assistant coach"], en:["Emperor's Cup","JTEKT Stings · assistant coach"]},
  {n:"2019-20", it:["Campioni del Giappone","V.League Division 1 · JTEKT Stings"], en:["Japanese champions","V.League Division 1 · JTEKT Stings"]},
- {n:"2017", it:["Campioni d'Europa U17","Nazionale italiana · Konya"], en:["U17 European champions","Italy national team · Konya"]},
- {n:"2026-27", it:["Promozione in SV.League","Hokkaido Yellow Stars"], en:["Promotion to SV.League","Hokkaido Yellow Stars"]},
- {n:"2017-18", it:["Allenatore dell'anno","Danimarca · Middelfart VK"], en:["Coach of the Year","Denmark · Middelfart VK"]}
+ {n:"2017-18", it:["Allenatore dell'anno","Danimarca · Middelfart VK"], en:["Coach of the Year","Denmark · Middelfart VK"]},
+ {n:"2017-18", it:["Vicecampioni di Danimarca","Volleyligaen · Middelfart VK"], en:["Danish league runners-up","Volleyligaen · Middelfart VK"]},
+ {n:"2017", it:["Campioni d'Europa U17","Nazionale italiana · Konya, Turchia"], en:["U17 European champions","Italy national team · Konya, Turkey"]},
+ {n:"2017", it:["Oro EYOF U19","Nazionale italiana · Győr, Ungheria"], en:["EYOF U19 gold","Italy national team · Győr, Hungary"]},
+ {n:"2017", it:["Argento Europeo U19","Nazionale italiana · Győr, Ungheria"], en:["U19 European silver","Italy national team · Győr, Hungary"]},
+ {n:"2017", it:["Mondiale U19 · 9° posto","Nazionale italiana · Bahrein"], en:["U19 World Championship · 9th place","Italy national team · Bahrain"]},
+ {n:"2015", it:["Argento Europeo U19","Nazionale italiana · Sakarya-Kocaeli, Turchia"], en:["U19 European silver","Italy national team · Sakarya-Kocaeli, Turkey"]},
+ {n:"2015", it:["Mondiale U19 · 5° posto","Nazionale italiana · Corrientes-Resistencia, Argentina"], en:["U19 World Championship · 5th place","Italy national team · Corrientes-Resistencia, Argentina"]}
 ];
 
 
