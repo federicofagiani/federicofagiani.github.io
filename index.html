@@ -38,6 +38,9 @@ nav{position:sticky;top:0;z-index:20;background:var(--court2);color:#fff;display
 nav .logo{font:800 22px "Barlow Condensed",sans-serif;text-decoration:none;letter-spacing:.5px;margin-right:auto}
 nav .logo b{color:#ff5c6a}
 nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.newb{display:inline-block;margin-inline-start:6px;padding:2px 7px;border-radius:999px;background:var(--acc);color:#fff;font:700 10.5px/1.35 Inter,system-ui,sans-serif;letter-spacing:.6px;vertical-align:2px;animation:newp 2.4s ease-in-out infinite}.newb[hidden]{display:none}
+@keyframes newp{0%,100%{box-shadow:0 0 0 0 #ff4d5c88}50%{box-shadow:0 0 0 5px #ff4d5c00}}@media(prefers-reduced-motion:reduce){.newb{animation:none}}
+.post .newb{align-self:flex-start;margin:0;animation:none;vertical-align:0}
 nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opacity:.85}nav .links a:hover{opacity:1;color:#ff8a94}
 .lang{display:flex}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .lang select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2717%27 height=%2717%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%2710%27/%3E%3Cpath d=%27M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20%27/%3E%3C/svg%3E") no-repeat left 12px center,url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2710%27 height=%276%27%3E%3Cpath d=%27M0 0l5 6 5-6z%27 fill=%27%23fff%27/%3E%3C/svg%3E") no-repeat right 12px center,transparent;color:#fff;border:1.5px solid #ffffff66;border-radius:999px;font:600 13.5px Inter,system-ui,sans-serif;padding:8px 30px 8px 37px;min-height:38px;cursor:pointer;transition:border-color .15s,background-color .15s}
@@ -59,7 +62,7 @@ nav .links a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;opa
     <a href="#persone"><span data-t data-en="People">Persone</span></a>
     <a href="#strumenti"><span data-t data-en="Tools">Strumenti</span></a>
     <a href="#media">Media</a>
-    <a href="#blog">Blog</a>
+    <a href="#blog" id="navBlog">Blog<span class="newb" id="newBlog" hidden>NEW</span></a>
     <a href="#contatti"><span data-t data-en="Contact">Contatti</span></a>
   </div>
   <label class="lang"><span class="sr">Lingua / Language</span><select id="langSel" aria-label="Lingua / Language">
@@ -511,7 +514,7 @@ async function loadBlog() {
       const t = txt(p.title), s0 = txt(p.excerpt), s = s0.length > 170 ? s0.slice(0, 167).trim() + "…" : s0;
       return {d: String(p.date).slice(0, 10), k: KCLS, feat: i === 0 ? 1 : 0, url: p.URL, t: {it: t, en: t}, s: {it: s, en: s}};
     });
-    if (list.length) renderPosts(list);
+    if (list.length) { markNew(list); renderPosts(list); }
   } catch (_) { /* resta la riserva */ }
 }
 
@@ -559,6 +562,7 @@ function applyLang() {
     if (el.dataset.k === undefined) el.dataset.k = el.textContent;
     el.textContent = trK(el.dataset.k, el.dataset.en);
   });
+  if (window.showNewBlog) window.showNewBlog();
   document.querySelectorAll("[data-ym]").forEach(el => {
     try { el.textContent = new Date(el.dataset.ym + "-15T12:00:00").toLocaleDateString(LOC[curLang] || "en-GB", {month:"long", year:"numeric"}); } catch (_) { el.textContent = el.dataset.ym; }
   });
@@ -591,11 +595,38 @@ document.getElementById("playerMore").innerHTML = PLAYER_MORE.map(more).join("")
 document.getElementById("tools").innerHTML = TOOLS.map(t => `<article><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[t.i]}</svg><h3>${esc(t.t)}</h3><p>${bi(esc(t.it), esc(t.en))}</p></article>`).join("");
 
 const renderPosts = list => { document.getElementById("posts").innerHTML = list.map((p, i) => `<article class="post ${p.feat ? "feat" : ""}">
-  <span class="k">${bi(esc(p.k.it), esc(p.k.en))}</span>
+  ${p.isNew ? '<span class="newb">NEW</span>' : ""}<span class="k">${bi(esc(p.k.it), esc(p.k.en))}</span>
   <time datetime="${p.d}"><span data-date="${p.d}"></span></time>
   <h3>${bi(esc(p.t.it), esc(p.t.en))}</h3><p>${bi(esc(p.s.it), esc(p.s.en))}</p>
   ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${bi("Leggi l'articolo ↗", "Read the post ↗")}</a>` : `<button type="button" data-p="${i}">${bi("Leggi →", "Read →")}</button>`}
 </article>`).join(""); applyLang(); };
+/* Etichetta NEW: accesa se l'ultimo articolo ha meno di 14 giorni; nella barra sparisce quando il visitatore ha visto il Blog */
+const NEW_DAYS = 14;
+let newestPost = "";
+const seenGet = () => { try { return localStorage.getItem("blogSeen") || ""; } catch (_) { return ""; } };
+const seenSet = v => { try { localStorage.setItem("blogSeen", v); } catch (_) {} };
+function markNew(list) {
+  const d = list[0] && list[0].d, age = d ? (Date.now() - new Date(d + "T00:00:00").getTime()) / 864e5 : 1e9;
+  const fresh = age >= -1 && age < NEW_DAYS;
+  newestPost = fresh ? d : "";
+  list.forEach((p, i) => { p.isNew = fresh && i === 0; });
+  const nb = document.getElementById("newBlog");
+  nb.hidden = !fresh || seenGet() === d;
+  showNewBlog();
+}
+/* da telefono la barra scorre: porta in vista "Blog NEW" (anche dopo un cambio di lingua) */
+function showNewBlog() {
+  const nb = document.getElementById("newBlog"), links = nb.closest(".links");
+  if (nb.hidden || !links || links.scrollWidth <= links.clientWidth + 2) return;
+  requestAnimationFrame(() => {
+    const r = document.getElementById("navBlog").getBoundingClientRect(), l = links.getBoundingClientRect();
+    links.scrollBy({left: (r.left - l.left) - (l.width - r.width) / 2});
+  });
+}
+window.showNewBlog = showNewBlog;
+function blogSeen() { if (newestPost) { seenSet(newestPost); document.getElementById("newBlog").hidden = true; } }
+document.getElementById("navBlog").addEventListener("click", blogSeen);
+try { new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) setTimeout(blogSeen, 1500); }, {threshold: 0.35}).observe(document.getElementById("posts")); } catch (_) {}
 renderPosts(BLOG);
 loadBlog();
 
