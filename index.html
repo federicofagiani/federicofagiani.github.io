@@ -259,7 +259,7 @@ nav{box-shadow:0 1px 0 var(--edge)}
 </style>
 <section class="band" id="galleria"><div class="wrap">
   <h2><span data-t data-en="Gallery">Galleria</span></h2>
-  <p class="lead"><span data-t data-en="Moments from the court and the bench, in Japan and Italy.">Momenti dal campo e dalla panchina, in Giappone e in Italia.</span></p>
+  <p class="lead"><span data-t data-en="Moments from the court and the bench, in Japan, Italy and Denmark.">Momenti dal campo e dalla panchina, in Giappone, in Italia e in Danimarca.</span></p>
   <div class="gf" id="gf" role="group" aria-label="Filtro galleria"></div>
   <div class="gg" id="gg"></div>
 </div></section>
@@ -747,12 +747,14 @@ const GALLERY = [
  {f:"vr-esulta", g:"vr", it:"L'esultanza", en:"Celebrating", p:"80% 40%"},
  {f:"vr-lube", g:"vr", it:"In trasferta contro la Lube", en:"Away at Lube", p:"75% 40%"},
  {f:"vr-arrivo", g:"vr", it:"Arrivo al palazzetto", en:"Arriving at the arena", p:"40% 30%"},
+ {f:"vr-squadra", g:"vr", it:"Foto di squadra 2023-24", en:"Team photo 2023-24", p:"45% 50%"},
  {f:"jt-campioni", g:"jt", it:"Campioni V.League 2019-20", en:"V.League champions 2019-20", p:"50% 25%"},
+ {f:"md-squadra", g:"md", it:"Final Four della Coppa di Danimarca 2017-18", en:"Danish Cup Final Four 2017-18", p:"100% 50%"},
  {f:"ev-perugia", g:"ev", it:"Con la Sir Susa Scai Perugia", en:"With Sir Susa Scai Perugia", p:"50% 30%"},
  {f:"ev-sunbirds", g:"ev", it:"Con i Sunbirds", en:"With the Sunbirds", p:"50% 30%"},
  {f:"ev-perugia-sunbirds", g:"ev", it:"Con Perugia e Sunbirds", en:"With Perugia and the Sunbirds", p:"50% 30%"}
 ];
-const GROUPS = {ys:["Hokkaido Yellow Stars"], vr:["Rana Verona"], jt:["JTEKT Stings"], ev:["Eventi","Events"]};
+const GROUPS = {ys:["Hokkaido Yellow Stars"], vr:["Rana Verona"], jt:["JTEKT Stings"], md:["Middelfart VK"], ev:["Eventi","Events"]};
 const gsub = g => GROUPS[g][1] ? bi(GROUPS[g][0], GROUPS[g][1]) : GROUPS[g][0];
 let gSel = "all", gList = GALLERY;
 const gg = document.getElementById("gg"), gf = document.getElementById("gf");
