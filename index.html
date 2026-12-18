@@ -357,7 +357,7 @@ dialog .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius
 /* iscrizione al blog via email (WordPress) */
 .subs{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;background:var(--court);color:#fff;border-radius:18px;border-top:4px solid var(--acc);box-shadow:0 0 0 1px var(--edge);padding:clamp(22px,3vw,34px)}
 .subs h3{font-size:clamp(26px,2.6vw,32px);word-break:auto-phrase}.subs p{margin:8px 0 0;color:#cdd5da;font-size:15px}
-.subs form{display:flex;flex-wrap:wrap;gap:10px}
+.subs form,.subs .subsgo{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .subs input[type=email]{flex:1 1 220px;min-height:48px;border-radius:999px;border:1.5px solid #ffffff66;background:#ffffff12;color:#fff;font:500 16px Inter,system-ui,sans-serif;padding:0 20px}
 .subs input[type=email]::placeholder{color:#b9c3c9}.subs input[type=email]:focus{outline:3px solid var(--acc);outline-offset:2px;border-color:#fff}
 .subs .btn{min-height:48px}
@@ -397,16 +397,10 @@ dialog .x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius
       <h3><span data-t data-en="Get new posts by email">Ricevi i nuovi articoli via email</span></h3>
       <p><span data-t data-en="Subscribe to the Coach Life Story blog: every new post goes straight to your inbox. Posts are in Italian, English and Japanese.">Iscriviti al blog Coach Life Story: ogni nuovo articolo ti arriva direttamente nella casella di posta. Gli articoli sono in italiano, inglese e giapponese.</span></p>
     </div>
-    <form action="https://subscribe.wordpress.com" method="post" target="_blank" accept-charset="utf-8">
-      <input type="hidden" name="action" value="create">
-      <input type="hidden" name="blog_id" value="174374214">
-      <input type="hidden" name="source" value="https://federicofagiani.github.io/">
-      <input type="hidden" name="sub-type" value="widget">
-      <label class="sr" for="subMail"><span data-t data-en="Your email address">Il tuo indirizzo email</span></label>
-      <input type="email" id="subMail" name="email" required autocomplete="email" data-ph="Il tuo indirizzo email" data-ph-en="Your email address" placeholder="Il tuo indirizzo email">
-      <button class="btn fill" type="submit"><span data-t data-en="Subscribe">Iscriviti</span></button>
-      <small><span data-t data-en="You will receive a confirmation email from WordPress: click the link to complete your subscription. You can unsubscribe at any time.">Riceverai una mail di conferma da WordPress: clicca il link per completare l'iscrizione. Puoi disiscriverti in qualsiasi momento.</span> <a href="https://coachlifestory.wordpress.com/" target="_blank" rel="noopener"><span data-t data-en="You can also subscribe directly on the blog ↗">Puoi anche iscriverti direttamente dal blog ↗</span></a></small>
-    </form>
+    <div class="subsgo">
+      <a class="btn fill" href="https://coachlifestory.wordpress.com/" target="_blank" rel="noopener"><span data-t data-en="Subscribe to the blog ↗">Iscriviti al blog ↗</span></a>
+      <small><span data-t data-en="The blog will open: enter your email in the subscription form at the bottom of the page. You will receive a confirmation email from WordPress and can unsubscribe at any time.">Si apre il blog: scrivi la tua email nel modulo di iscrizione in fondo alla pagina. Riceverai una mail di conferma da WordPress e potrai disiscriverti in qualsiasi momento.</span></small>
+    </div>
   </div>
 </div></section>
 <dialog id="dlg"><div class="in"><button class="x" type="button" aria-label="Chiudi">×</button><div id="dlgBody"></div></div></dialog>
